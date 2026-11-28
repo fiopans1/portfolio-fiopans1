@@ -3,9 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0f1c" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f4ef" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#0b1210" : "#f3f4ef");
+        } catch (error) {
+          // Keep the light theme if storage access is blocked.
+        }
+      })();
+    </script>
     <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="fiopans1" />
@@ -16,14 +35,14 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-    <title>Diego Suárez Ramos | Full-Stack Developer – Java, Spring Boot & React Portfolio</title>
+    <title>Diego Suárez Ramos | Backend Developer – Java, Spring Boot & AI-Assisted Engineering</title>
     <meta
       name="description"
-      content="Portfolio of Diego Suárez Ramos (fiopans1) – Full-Stack Developer specialized in Java, Spring Boot & React. Building scalable web applications with modern technologies. Available for hire."
+      content="Portfolio of Diego Suárez Ramos (fiopans1) – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and advanced AI-assisted workflows. Building robust, scalable systems."
     />
     <meta
       name="keywords"
-      content="Diego Suárez Ramos, fiopans1, full-stack developer, Java developer, Spring Boot, React, backend developer, web developer, portfolio, software engineer, Spain"
+      content="Diego Suárez Ramos, fiopans1, backend developer, Java developer, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, Maven, jQuery, React, AI-assisted development, software engineer, Spain"
     />
     <meta name="author" content="Diego Suárez Ramos" />
     <meta name="robots" content="index,follow" />
@@ -32,12 +51,12 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://fiopans1.com/" />
-    <meta property="og:title" content="Diego Suárez Ramos | Full-Stack Developer – Java, Spring Boot & React" />
-    <meta property="og:description" content="Full-Stack Developer specialized in Java, Spring Boot & React. Building scalable web applications. Available for hire." />
+    <meta property="og:title" content="Diego Suárez Ramos | Backend Developer – Java, Spring Boot & AI-Assisted Engineering" />
+    <meta property="og:description" content="Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and advanced AI-assisted workflows." />
     <meta property="og:image" content="https://fiopans1.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Diego Suárez Ramos – Full-Stack Developer portfolio" />
+    <meta property="og:image:alt" content="Diego Suárez Ramos – Backend Developer portfolio" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="fiopans1 Portfolio" />
 
@@ -45,10 +64,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@dualwarepc" />
     <meta name="twitter:creator" content="@dualwarepc" />
-    <meta name="twitter:title" content="Diego Suárez Ramos | Full-Stack Developer" />
-    <meta name="twitter:description" content="Full-Stack Developer specialized in Java, Spring Boot & React. Available for hire." />
+    <meta name="twitter:title" content="Diego Suárez Ramos | Backend Developer" />
+    <meta name="twitter:description" content="Backend developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and AI-assisted workflows." />
     <meta name="twitter:image" content="https://fiopans1.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Diego Suárez Ramos – Full-Stack Developer portfolio" />
+    <meta name="twitter:image:alt" content="Diego Suárez Ramos – Backend Developer portfolio" />
 
     <!-- Structured Data: Person -->
     <script type="application/ld+json">
@@ -58,7 +77,7 @@
       "name": "Diego Suárez Ramos",
       "alternateName": "fiopans1",
       "url": "https://fiopans1.com/",
-      "jobTitle": "Full-Stack Developer",
+      "jobTitle": "Backend Developer",
       "worksFor": {
         "@type": "Organization",
         "name": "Denodo"
@@ -67,7 +86,7 @@
         "@type": "CollegeOrUniversity",
         "name": "Universidade da Coruña"
       },
-      "knowsAbout": ["Java", "Spring Boot", "React", "Full-Stack Development", "MySQL", "Docker", "Python"],
+      "knowsAbout": ["Java", "Spring Boot", "Spring Security", "OAuth2", "JWT", "Hibernate", "JPA", "REST APIs", "Maven", "MySQL", "PostgreSQL", "Docker", "React", "jQuery", "AI-Assisted Development", "LLM Integration"],
       "sameAs": [
         "https://github.com/fiopans1",
         "https://www.linkedin.com/in/diego-suárez-ramos-003236162/",
@@ -80,10 +99,11 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <h1>Diego Suárez Ramos – Full-Stack Developer</h1>
+      <h1>Diego Suárez Ramos – Backend Developer</h1>
       <p>
         This site needs JavaScript to render. Diego Suárez Ramos (fiopans1) is a
-        Full-Stack Developer specialized in Java, Spring Boot &amp; React. Visit
+        Backend Developer specialized in Java, Spring Boot, Spring Security, and
+        data, with frontend skills and AI-assisted workflows. Visit
         <a href="https://github.com/fiopans1">github.com/fiopans1</a> or
         <a href="https://www.linkedin.com/in/diego-suárez-ramos-003236162/">LinkedIn</a>
         to see the work.

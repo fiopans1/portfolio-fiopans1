@@ -1,129 +1,73 @@
-import React from "react";
-import { Container } from "react-bootstrap";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import { Done, Work, School } from "@mui/icons-material";
+import { Briefcase, GraduationCap } from "lucide-react";
+import { timeline } from "@/data/timeline";
+import SectionHeading from "@/components/ui/section-heading";
 
-const Timeline = () => {
-  return (
-    <Container fluid className="px-0 py-2">
-      <div className="mb-4 text-start">
-        <div className="text-uppercase text-info small fw-semibold mb-2">
-          Experience
-        </div>
-        <h2 className="display-6 fw-semibold text-white mb-0">
-          Professional <span className="text-info">Timeline</span>
-        </h2>
-      </div>
-      <VerticalTimeline lineColor="#60a5fa">
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            contentStyle={{
-              background: "rgba(15, 23, 42, 0.92)",
-              border: "3px solid #60a5fa",
-              color: "#f8fafc",
-              boxShadow: "none",
-            }}
-            contentArrowStyle={{ borderRight: "7px solid  #60a5fa" }}
-            dateClassName="text-white fw-semibold"
-            date="april. 2026 - present"
-            iconStyle={{ background: "rgb(37, 99, 235)", color: "#fff" }}
-            icon={<Work />}
-          >
-            <h3 className="vertical-timeline-element-title text-white">
-              Denodo
-            </h3>
-            <h4 className="vertical-timeline-element-subtitle text-info">
-              Product Developer
-            </h4>
-            <p>
-              Fullstack Development, Java, Spring Boot, React, Thymeleaf,
-              Databases
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            contentStyle={{
-              background: "rgba(15, 23, 42, 0.92)",
-              border: "3px solid #60a5fa",
-              color: "#f8fafc",
-              boxShadow: "none",
-            }}
-            contentArrowStyle={{ borderRight: "7px solid  #60a5fa" }}
-            dateClassName="text-white fw-semibold"
-            date="feb. 2024 - april. 2026"
-            iconStyle={{ background: "rgb(37, 99, 235)", color: "#fff" }}
-            icon={<Work />}
-          >
-            <h3 className="vertical-timeline-element-title text-white">
-              Denodo
-            </h3>
-            <h4 className="vertical-timeline-element-subtitle text-info">
-              Junior Product Developer
-            </h4>
-            <p>
-              Fullstack Development, Java, Spring Boot, React, Thymeleaf,
-              Oracle, MySQL
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            date="nov. 2022 - may. 2023"
-            contentStyle={{
-              background: "rgba(15, 23, 42, 0.92)",
-              border: "3px solid #60a5fa",
-              color: "#f8fafc",
-              boxShadow: "none",
-            }}
-            contentArrowStyle={{ borderRight: "7px solid  #60a5fa" }}
-            dateClassName="text-white fw-semibold"
-            iconStyle={{ background: "rgb(37, 99, 235)", color: "#fff" }}
-            icon={<Work />}
-          >
-            <h3 className="vertical-timeline-element-title text-white">
-              Universidade da Coruña
-            </h3>
-            <h4 className="vertical-timeline-element-subtitle text-info">
-              Collaboration Grant - Computer Engineering Dpt.
-            </h4>
-            <p>
-              AI Algorithm Optimization, Python to C Translation,
-              Parallelization, High-Performance Computing
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--education"
-            contentStyle={{
-              background: "rgba(15, 23, 42, 0.92)",
-              border: "3px solid #60a5fa",
-              color: "#f8fafc",
-              boxShadow: "none",
-            }}
-            dateClassName="text-white fw-semibold"
-            date="sept. 2020 - sept. 2025"
-            iconStyle={{ background: "rgb(233, 155, 30)", color: "#fff" }}
-            icon={<School />}
-          >
-            <h3 className="vertical-timeline-element-title text-white">
-              Universidade da Coruña
-            </h3>
-            <h4 className="vertical-timeline-element-subtitle text-info">
-              Computer Engineering, major in Computing
-            </h4>
-            <p>
-              Software Development, Algorithms, Databases, Networks, Artificial
-              Intelligence, Cybersecurity
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            iconStyle={{ background: "rgb(16, 204, 82)", color: "#fff" }}
-            icon={<Done />}
-          />
-      </VerticalTimeline>
-    </Container>
-  );
+const typeMeta = {
+  work: { Icon: Briefcase, label: "Work" },
+  education: { Icon: GraduationCap, label: "Education" },
 };
+
+export function Timeline() {
+  return (
+    <section
+      id="experience"
+      className="mt-24 sm:mt-32"
+      aria-labelledby="experience-title"
+    >
+      <SectionHeading
+        id="experience-title"
+        title="Experience"
+        description="Where I have worked and what I studied."
+      />
+
+      <ol className="mt-10">
+        {timeline.map((item) => {
+          const meta = typeMeta[item.type];
+          const Icon = meta.Icon;
+
+          return (
+            <li
+              key={item.id}
+              className="grid gap-3 border-t border-border py-8 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8"
+            >
+              <div className="text-sm text-muted-foreground">
+                <p>{item.period}</p>
+                {item.current && (
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-primary"
+                    />
+                    Current
+                  </p>
+                )}
+              </div>
+
+              <div className="flex gap-4">
+                <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full border border-border bg-card text-primary">
+                  <Icon aria-hidden="true" className="size-3.5" />
+                </span>
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">
+                    {meta.label}
+                  </p>
+                  <h3 className="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-foreground">
+                    {item.organization}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-primary">
+                    {item.role}
+                  </p>
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                    {item.details}
+                  </p>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
 
 export default Timeline;

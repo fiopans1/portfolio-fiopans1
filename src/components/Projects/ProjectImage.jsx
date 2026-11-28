@@ -1,7 +1,7 @@
 function ProjectImage({ project, className, alt, loading, decoding, ...rest }) {
   const description = alt ?? `Cover image of the ${project.title} project`;
   return (
-    <picture>
+    <picture className="block">
       <source srcSet={project.imgWebp} type="image/webp" />
       <img
         src={project.imgPath}

@@ -1,45 +1,41 @@
 import { Suspense, lazy } from "react";
-import NavBar from "./components/navbar/NavBar";
-import HomePage from "./pages/HomePage";
-import ProjectsPage from "./pages/ProjectsPage";
-import ProjectDetailPage from "./pages/ProjectDetailPage";
-import { Route, Routes, Navigate } from "react-router-dom";
-import ScrollToTop from "./components/utils/ScrollToTop";
-import { Container, Spinner } from "react-bootstrap";
-import Footer from "./components/Footer";
+import { Navigate, Route, Routes } from "react-router-dom";
+import SiteHeader from "@/components/layout/site-header";
+import SiteFooter from "@/components/layout/site-footer";
+import SkipLink from "@/components/ui/skip-link";
+import LoadingState from "@/components/ui/loading-state";
+import { Toaster } from "@/components/ui/sonner";
+import ScrollToTop from "@/components/utils/ScrollToTop";
+import { useTheme } from "@/providers/theme-context";
+import HomePage from "@/pages/HomePage";
+import ProjectsPage from "@/pages/ProjectsPage";
+import ProjectDetailPage from "@/pages/ProjectDetailPage";
 
-const ResumePage = lazy(() => import("./pages/ResumePage"));
-
-const PageFallback = () => (
-  <div
-    className="d-flex justify-content-center align-items-center py-5"
-    role="status"
-    aria-live="polite"
-  >
-    <Spinner animation="border" variant="info" />
-    <span className="visually-hidden">Loading…</span>
-  </div>
-);
+const ResumePage = lazy(() => import("@/pages/ResumePage"));
 
 function App() {
+  const { theme } = useTheme();
+
   return (
-    <div className="app-shell">
-      <div className="app-shell__content">
-        <Container fluid className="app-container">
-          <NavBar />
-          <ScrollToTop />
-          <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="/resume" element={<ResumePage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </Container>
-      </div>
-      <Footer />
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <SkipLink />
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <ScrollToTop />
+        <Suspense
+          fallback={<LoadingState label="Loading page…" className="py-32" />}
+        >
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="/resume" element={<ResumePage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <SiteFooter />
+      <Toaster theme={theme} position="top-right" richColors closeButton />
     </div>
   );
 }

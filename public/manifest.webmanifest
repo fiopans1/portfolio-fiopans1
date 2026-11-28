@@ -1,13 +1,13 @@
 {
   "name": "Diego Suárez Ramos – fiopans1",
   "short_name": "fiopans1",
-  "description": "Full-Stack Developer portfolio of Diego Suárez Ramos, specialized in Java, Spring Boot & React.",
+  "description": "Backend Developer portfolio of Diego Suárez Ramos, specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and AI-assisted workflows.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#02050c",
-  "theme_color": "#0a0f1c",
+  "background_color": "#f3f4ef",
+  "theme_color": "#f3f4ef",
   "lang": "en",
   "icons": [
     {

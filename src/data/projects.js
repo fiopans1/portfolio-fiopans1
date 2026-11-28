@@ -21,12 +21,20 @@ export const projects = [
     imgPath: taskManager,
     imgWebp: taskManagerWebp,
     title: "Task Manager",
-    subtitle: "Full-stack CRUD application",
-    tags: ["Java", "Spring Boot", "React", "MySQL", "Docker", "Redux"],
+    subtitle: "Spring Boot REST API + React client",
+    tags: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "REST APIs",
+      "MySQL",
+      "React",
+      "Docker",
+    ],
     description:
-      "Task management platform with CRUD flows, authentication-ready architecture, REST APIs, and a focused interface designed for real daily usage.",
+      "Backend-first task and team management platform with a Spring Boot REST API, Spring Security authentication, relational data, and a focused React client.",
     highlight:
-      "It shows my strongest combination: Java backend architecture with a React frontend that keeps the experience direct and practical.",
+      "It shows my core combination: Java backend architecture, security, and data, with a React frontend that stays deliberate and practical.",
     ghLink: "https://github.com/fiopans1/task-manager",
     demoLink: "https://taskmanager.fiopans1.com",
     detailMarkdown: taskManagerMarkdown,
@@ -37,19 +45,19 @@ export const projects = [
     imgPath: sandboxAI,
     imgWebp: sandboxAIWebp,
     title: "Sandbox AI",
-    subtitle: "Chatbot to interact with different LLMs",
+    subtitle: "Multi-LLM backend + comparison UI",
     tags: [
       "Python",
       "FastAPI",
+      "LLM APIs",
+      "LangChain",
       "React",
       "Docker",
-      "AI Integration",
-      "LangChain",
     ],
     description:
-      "Interactive chatbot platform where you can seamlessly switch between different LLMs to experiment, compare responses, and explore AI capabilities in a unified interface.",
+      "Multi-provider LLM workspace with a FastAPI backend, provider abstraction, real-time configuration, and a focused comparison interface.",
     highlight:
-      "It demonstrates full-stack integration of multiple AI models with a user-friendly frontend, showcasing practical AI application design.",
+      "It demonstrates advanced AI integration, clean provider abstraction, and the backend/API design needed to make multiple LLMs usable in one product.",
     ghLink: "https://github.com/fiopans1/sandbox-ai",
     detailMarkdown: sandboxAIMarkdown,
   },
@@ -60,11 +68,11 @@ export const projects = [
     imgWebp: portfolioFiopans1Webp,
     title: "Portfolio fiopans1",
     subtitle: "Personal React SPA",
-    tags: ["React", "Vite", "Bootstrap", "JavaScript", "CSS"],
+    tags: ["React", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript"],
     description:
-      "Personal site crafted to present experience, projects, and contact points with a polished UI and a structure ready to evolve over time.",
+      "Personal site rebuilt around Tailwind CSS v4 and shadcn/ui, with light/dark themes, accessible interactions, and a maintainable React structure.",
     highlight:
-      "This project is my public product card: it balances visual design, content hierarchy, routing, and maintainable frontend code.",
+      "It shows the frontend side of my range: design systems, accessibility, and a clean React structure without losing the backend-first focus.",
     ghLink: "https://github.com/fiopans1/portfolio-fiopans1",
     demoLink: "https://fiopans1.com",
     detailMarkdown: portfolioMarkdown,
@@ -78,9 +86,9 @@ export const projects = [
     subtitle: "Algorithms, systems, and data structures",
     tags: ["Java", "C", "Python", "Algorithms", "Databases"],
     description:
-      "A broad collection of academic builds covering algorithms, low-level programming, databases, networking, AI, and software foundations.",
+      "A broad collection of academic builds covering algorithms, systems, databases, networking, AI, and the foundations behind backend engineering.",
     highlight:
-      "It demonstrates range: from theory-heavy problem solving to implementation detail across different paradigms and languages.",
+      "It demonstrates the technical base under my backend work: data structures, databases, low-level systems, and disciplined problem solving.",
     ghLink: "https://github.com/fiopans1/practicas_carrera",
     detailMarkdown: universityMarkdown,
   },
@@ -93,9 +101,9 @@ export const projects = [
     subtitle: "Code analysis and reporting tool",
     tags: ["Python", "GitHub Actions", "HTML", "JavaScript", "CSS"],
     description:
-      "Hackathon project focused on automated code analysis, reporting, and CI-driven notifications with a strong delivery mindset.",
+      "Hackathon automation project for code analysis, reporting, CI, and notifications, built with a strong delivery mindset.",
     highlight:
-      "It represents rapid execution under pressure, automation-first thinking, and a pragmatic approach to developer tooling.",
+      "It shows rapid execution under pressure, automation-first thinking, and a pragmatic approach to developer tooling.",
     ghLink: "https://github.com/fiopans1/HACKUDC2024-CODEE",
     demoLink: "https://fiopans1.github.io/HACKUDC2024-CODEE",
     detailMarkdown: hackudcMarkdown,

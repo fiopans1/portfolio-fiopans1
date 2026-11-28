@@ -1,5 +1,3 @@
-# HackUDC 2024
-
 ## Overview
 
 HackUDC 2024 was a hackathon project focused on automating code analysis and turning the results into readable reports.

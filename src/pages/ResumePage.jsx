@@ -1,98 +1,109 @@
-import React, { useState, useEffect } from "react";
-import { Container, Row } from "react-bootstrap";
-import Button from "react-bootstrap/Button";
-import pdf from "../assets/CV.pdf";
-import { AiOutlineDownload } from "react-icons/ai";
+import { useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
-import Seo from "../components/Seo";
-import { breadcrumbJsonLd } from "../data/seo";
+import { Download } from "lucide-react";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import Seo from "@/components/Seo";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container";
+import LoadingState from "@/components/ui/loading-state";
+import PageHeader from "@/components/ui/page-header";
+import useElementWidth from "@/hooks/useElementWidth";
+import { breadcrumbJsonLd } from "@/data/seo";
+import pdf from "@/assets/CV.pdf";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
 
+const PDF_PAGE_WIDTH = 612;
+const PDF_OPTIONS = {
+  cMapUrl: `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/cmaps/`,
+  cMapPacked: true,
+};
+
 function ResumePage() {
-  const [width, setWidth] = useState(1200);
   const [numPages, setNumPages] = useState(null);
+  const [viewerRef, viewerWidth] = useElementWidth();
 
-  useEffect(() => {
-    setWidth(window.innerWidth);
-    
-    const handleResize = () => setWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  function onDocumentLoadSuccess({ numPages }) {
-    setNumPages(numPages);
-  }
+  const scale =
+    viewerWidth > 0 ? Math.min(1.2, viewerWidth / PDF_PAGE_WIDTH) : 0.8;
 
   return (
-    <div>
+    <Container className="pb-24 pt-12 sm:pt-16">
       <Seo
         title="Resume"
-        description="View and download the CV of Diego Suárez Ramos – Full-Stack Developer specialized in Java, Spring Boot and React. Professional experience, education and stack."
+        description="View and download the CV of Diego Suárez Ramos – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and advanced AI-assisted workflows."
         url="/resume"
-        keywords="Diego Suárez Ramos CV, fiopans1 resume, full-stack developer CV, Java Spring Boot resume"
+        keywords="Diego Suárez Ramos CV, fiopans1 resume, backend developer CV, Java Spring Boot resume, Spring Security, jQuery, AI-assisted development"
         jsonLd={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Resume", path: "/resume" },
         ])}
       />
-      <Container fluid className="resume-section">
-        <h1 className="visually-hidden">Diego Suárez Ramos – Resume / CV</h1>
-        <Row style={{ justifyContent: "center", position: "relative", marginBottom: "20px" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
 
-        <Row className="resume">
-          <div style={{ 
-            width: "100%", 
-            display: "flex", 
-            justifyContent: "center",
-            overflow: "auto"
-          }}>
-            <Document 
-              file={pdf} 
-              onLoadSuccess={onDocumentLoadSuccess}
-              options={{ 
-                cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/cmaps/',
-                cMapPacked: true 
-              }}
-            >
-              {numPages && numPages >= 1 && (
-                <Page 
-                  pageNumber={1} 
-                  scale={width > 786 ? 1.2 : 0.6} 
+      <PageHeader
+        title="Resume"
+        description="A one-page overview of my backend experience, frontend range, and AI-assisted workflow."
+        action={
+          <Button asChild size="sm">
+            <a href={pdf} target="_blank" rel="noopener noreferrer">
+              <Download aria-hidden="true" />
+              Download CV
+            </a>
+          </Button>
+        }
+      />
+
+      <div className="mt-10 rounded-[18px] border border-border bg-card p-3 sm:p-6">
+        <div
+          ref={viewerRef}
+          role="region"
+          aria-label="CV preview"
+          className="flex justify-center overflow-hidden"
+        >
+          <Document
+            file={pdf}
+            onLoadSuccess={({ numPages: pages }) => setNumPages(pages)}
+            loading={<LoadingState label="Loading CV…" className="py-12" />}
+            error={
+              <p className="py-16 text-center text-sm leading-6 text-muted-foreground">
+                The CV preview could not be loaded.{" "}
+                <a
+                  href={pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary underline decoration-primary/30 underline-offset-4"
+                >
+                  Open the PDF in a new tab
+                </a>
+                .
+              </p>
+            }
+            options={PDF_OPTIONS}
+            className="flex flex-col items-center gap-6"
+          >
+            {numPages &&
+              Array.from({ length: numPages }, (_, index) => (
+                <Page
+                  key={index + 1}
+                  pageNumber={index + 1}
+                  scale={scale}
                   renderTextLayer={false}
                   renderAnnotationLayer={false}
+                  className="overflow-hidden rounded-sm shadow-sm"
                 />
-              )}
-            </Document>
-          </div>
-        </Row>
+              ))}
+          </Document>
+        </div>
+      </div>
 
-        <Row style={{ justifyContent: "center", position: "relative", marginTop: "20px" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
-      </Container>
-    </div>
+      <div className="mt-8 flex justify-center">
+        <Button asChild variant="outline">
+          <a href={pdf} target="_blank" rel="noopener noreferrer">
+            <Download aria-hidden="true" />
+            Download CV
+          </a>
+        </Button>
+      </div>
+    </Container>
   );
 }
 

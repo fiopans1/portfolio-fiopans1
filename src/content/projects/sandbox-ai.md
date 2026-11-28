@@ -1,12 +1,11 @@
-# Sandbox AI
-
 ## Overview
 
 Sandbox AI is an interactive playground designed to centralize, configure, and evaluate multiple Large Language Models (LLMs) from different providers within a single interface, facilitating real-time experimentation.
 
 ## What I built
 
-- Multi-provider chatbot interface supporting native integration with OpenAI, Anthropic, Google Gemini, and local providers (like Ollama)
+- FastAPI backend with a provider abstraction layer for OpenAI, Anthropic, Google Gemini, and local models through Ollama
+- Multi-provider chatbot interface with centralized request handling and typed model configuration
 - Dynamic configuration panel to tune key model parameters (temperature, top_p, max_tokens, system prompts) on the fly
 - Side-by-side comparison setup to evaluate and benchmark responses from different LLMs simultaneously
 - Persistent conversation history and secure handling of API credentials and keys

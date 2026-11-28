@@ -1,13 +1,16 @@
-import { Button, Col, Container, Row } from "react-bootstrap";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { BsGithub } from "react-icons/bs";
 import { CgWebsite } from "react-icons/cg";
-import { FaArrowLeft } from "react-icons/fa";
-import ProjectMarkdown from "../components/Projects/ProjectMarkdown";
-import ProjectImage from "../components/Projects/ProjectImage";
-import { getProjectBySlug } from "../data/projects";
-import Seo from "../components/Seo";
-import { breadcrumbJsonLd, projectJsonLd } from "../data/seo";
+import { ArrowLeft } from "lucide-react";
+import Seo from "@/components/Seo";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container";
+import { Separator } from "@/components/ui/separator";
+import Tag from "@/components/ui/tag";
+import ProjectMarkdown from "@/components/Projects/ProjectMarkdown";
+import ProjectImage from "@/components/Projects/ProjectImage";
+import { getProjectBySlug } from "@/data/projects";
+import { breadcrumbJsonLd, projectJsonLd } from "@/data/seo";
 
 const ProjectDetailPage = () => {
   const { slug } = useParams();
@@ -18,7 +21,7 @@ const ProjectDetailPage = () => {
   }
 
   return (
-    <Container className="portfolio-page pb-4">
+    <Container className="pb-24 pt-10 sm:pt-14">
       <Seo
         title={project.title}
         description={project.description}
@@ -34,83 +37,94 @@ const ProjectDetailPage = () => {
           ]),
         ]}
       />
-      <section className="glass-panel mb-4">
-        <Row className="g-4 align-items-center">
-          <Col lg={6}>
-            <span className="d-inline-block mb-3 text-info text-uppercase small fw-semibold">
-              {project.year} · Project details
-            </span>
-            <h1 className="display-5 fw-semibold text-white lh-sm mb-3">
-              {project.title}
-            </h1>
-            <p className="text-white-50 fs-5 lh-lg mb-0">{project.description}</p>
-            <div className="d-flex flex-wrap gap-3 mt-4">
-              <Button as={Link} to="/projects" variant="outline-light">
-                <FaArrowLeft /> Back to projects
-              </Button>
-              <Button
+
+      <Link
+        to="/projects"
+        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <ArrowLeft aria-hidden="true" className="size-3" />
+        All projects
+      </Link>
+
+      <section
+        className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16"
+        aria-labelledby="project-title"
+      >
+        <div>
+          <p className="text-sm font-medium text-primary">{project.year}</p>
+          <h1
+            id="project-title"
+            className="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-5xl"
+          >
+            {project.title}
+          </h1>
+          <p className="mt-3 text-lg font-medium text-foreground/80">
+            {project.subtitle}
+          </p>
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted-foreground">
+            {project.description}
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button asChild>
+              <a
                 href={project.ghLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="primary"
               >
-                <BsGithub /> GitHub
-              </Button>
-              {project.demoLink && (
-                <Button
+                <BsGithub aria-hidden="true" />
+                GitHub
+              </a>
+            </Button>
+            {project.demoLink && (
+              <Button asChild variant="outline">
+                <a
                   href={project.demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="outline-light"
                 >
-                  <CgWebsite /> Live demo
-                </Button>
-              )}
-            </div>
-          </Col>
-          <Col lg={6}>
-            <div className="project-detail-image-wrap">
-              <ProjectImage
-                project={project}
-                alt={`Screenshot of the ${project.title} project – ${project.subtitle}`}
-                className="project-detail-image"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="630"
-              />
-            </div>
-          </Col>
-        </Row>
+                  <CgWebsite aria-hidden="true" />
+                  Live demo
+                </a>
+              </Button>
+            )}
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-[18px] border border-border bg-card p-2">
+          <ProjectImage
+            project={project}
+            alt={`Screenshot of the ${project.title} project`}
+            className="aspect-[16/10] w-full rounded-[12px] object-cover"
+            loading="lazy"
+            decoding="async"
+            width="1200"
+            height="750"
+          />
+        </div>
       </section>
 
-      <Row className="g-4 align-items-start">
-        <Col lg={8}>
-          <section className="glass-panel markdown-panel">
-            <ProjectMarkdown content={project.detailMarkdown} />
-          </section>
-        </Col>
-        <Col lg={4}>
-          <aside className="glass-panel project-sidebar">
-            <span className="d-inline-block mb-3 text-info text-uppercase small fw-semibold">
-              Stack
-            </span>
-            <div className="tag-cluster">
-              {project.tags.map((tag) => (
-                <span key={tag} className="tag-project-style">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="mt-4">
-              <span className="d-inline-block mb-3 text-info text-uppercase small fw-semibold">
-                Why it matters
-              </span>
-              <p>{project.highlight}</p>
-            </div>
-          </aside>
-        </Col>
-      </Row>
+      <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-16">
+        <article className="min-w-0 border-t border-border pt-8">
+          <ProjectMarkdown content={project.detailMarkdown} />
+        </article>
+
+        <aside className="border-t border-border pt-8 lg:sticky lg:top-28">
+          <h2 className="text-sm font-semibold text-foreground">Stack</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <Tag key={tag}>{tag}</Tag>
+            ))}
+          </div>
+
+          <Separator className="my-8" />
+
+          <h2 className="text-sm font-semibold text-foreground">Why it matters</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            {project.highlight}
+          </p>
+        </aside>
+      </div>
     </Container>
   );
 };
