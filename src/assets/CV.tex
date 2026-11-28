@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[left=16mm,right=16mm,top=13mm,bottom=13mm]{geometry}
+\usepackage{fontspec}
+\setmainfont[
+  Ligatures=NoCommon,
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf
+]{texgyreheros-regular.otf}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{Navy}{HTML}{172B4D}
+\definecolor{Accent}{HTML}{146C94}
+\definecolor{Body}{HTML}{263442}
+\definecolor{Muted}{HTML}{52606D}
+
+\hypersetup{
+  pdftitle={Diego Suárez Ramos - Full-Stack Developer CV},
+  pdfauthor={Diego Suárez Ramos},
+  pdfsubject={Full-Stack Developer | Java, Spring Boot and React},
+  pdfkeywords={Java, Spring Boot, React, Full-Stack Developer, Product Developer, Software Engineer},
+  colorlinks=true,
+  urlcolor=Accent,
+  linkcolor=Accent
+}
+
+\pagestyle{empty}
+\color{Body}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.08}
+\setlist[itemize]{leftmargin=4.2mm,itemsep=1.2pt,topsep=2pt,parsep=0pt,label=\textcolor{Accent}{\textbullet}}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{5.5pt}%
+  {\color{Navy}\large\bfseries\MakeUppercase{#1}}\par
+  \vspace{1.5pt}{\color{Accent}\hrule height 0.65pt}\par
+  \vspace{3.5pt}%
+}
+\newcommand{\entry}[3]{%
+  \noindent\textbf{\color{Navy}#1}\hfill{\bfseries\color{Muted}#2}\par
+  \noindent #3\par
+}
+\newcommand{\skill}[2]{\textbf{\color{Navy}#1:} #2\par}
+
+\begin{document}
+
+{\color{Navy}\fontsize{25}{28}\selectfont\bfseries Diego Suárez Ramos}\par
+\vspace{1pt}
+{\color{Accent}\fontsize{11.5}{14}\selectfont\bfseries FULL-STACK DEVELOPER \textbar\ JAVA \textbar\ SPRING BOOT \textbar\ REACT}\par
+\vspace{4pt}
+{\small Galicia, Spain \quad\textbullet\quad \href{tel:+34694489400}{+34 694 489 400} \quad\textbullet\quad \href{mailto:dsuaran@gmail.com}{dsuaran@gmail.com}}\par
+\vspace{1.5pt}
+{\small \href{https://fiopans1.com}{fiopans1.com} \quad\textbullet\quad \href{https://github.com/fiopans1}{github.com/fiopans1} \quad\textbullet\quad \href{https://www.linkedin.com/in/diego-su\%C3\%A1rez-ramos-003236162/}{LinkedIn}}\par
+
+\cvsection{Profile}
+Product Developer at Denodo with 2+ years of experience in full-stack development using Java, Spring Boot and React. Computer Engineering graduate with a strong foundation in backend systems, relational databases and scalable application design. Additional experience in AI integration, algorithm optimization and high-performance computing.
+
+\cvsection{Professional Experience}
+\entry{Denodo}{Feb 2024 -- Present}{%
+  \textbf{Product Developer} \hfill {\color{Muted}Apr 2026 -- Present}\par
+  \textit{Junior Product Developer} \hfill {\color{Muted}Feb 2024 -- Apr 2026}%
+}
+\begin{itemize}
+  \item Develop and maintain full-stack product features using Java, Spring Boot, React and Thymeleaf.
+  \item Build scalable backend solutions and work with relational databases, including Oracle and MySQL.
+  \item Contribute to maintainable application design across backend services and user-facing workflows.
+\end{itemize}
+
+\vspace{2.5pt}
+\entry{University of A Coruña}{Nov 2022 -- May 2023}{Research Collaborator, Computer Engineering Department (Collaboration Grant)}
+\begin{itemize}
+  \item Optimized AI algorithms through Python-to-C translation and parallelization for high-performance computing.
+\end{itemize}
+
+\cvsection{Selected Projects}
+\entry{Task Manager \textbar\ \href{https://taskmanager.fiopans1.com}{Live demo} \textbar\ \href{https://github.com/fiopans1/task-manager}{GitHub}}{2025}{Java, Spring Boot, React, Redux, MySQL, Docker}
+\begin{itemize}
+  \item Built a full-stack task and team management platform with a structured Spring Boot REST API and a React/Redux frontend.
+  \item Implemented password and OAuth2 authentication with HttpOnly cookies, alongside task lists and shared team workspaces.
+\end{itemize}
+
+\vspace{2.5pt}
+\entry{Sandbox AI \textbar\ \href{https://github.com/fiopans1/sandbox-ai}{GitHub}}{2025}{Python, FastAPI, React, LangChain, Docker}
+\begin{itemize}
+  \item Developed a multi-provider LLM workspace integrating OpenAI, Anthropic, Google Gemini and local models through Ollama.
+  \item Enabled side-by-side response comparison, real-time model configuration and persistent conversation history in a Docker-based application.
+\end{itemize}
+
+\cvsection{Technical Skills}
+\skill{Programming}{Java, Python, JavaScript, C, SQL}
+\skill{Backend \& Frontend}{Spring Boot, FastAPI, React, Redux, Thymeleaf, REST APIs, HTML5, CSS3}
+\skill{Data \& Tools}{PostgreSQL, MySQL, Oracle, MongoDB, Docker, Git, Maven, GitHub Actions}
+\skill{AI Integration}{LLM APIs, LangChain, OpenAI, Anthropic, Google Gemini, Ollama}
+
+\cvsection{Education}
+\entry{University of A Coruña}{2020 -- 2025}{Bachelor's Degree in Computer Engineering, Computing specialization \quad\textbullet\quad GPA: 8.5/10}
+Honors in 8 subjects, including Algorithms, Databases, Internet and Distributed Systems, and Computer Architecture.
+
+\cvsection{Languages}
+Spanish (Native) \quad\textbullet\quad Galician (Native) \quad\textbullet\quad English (Intermediate)
+
+\end{document}
