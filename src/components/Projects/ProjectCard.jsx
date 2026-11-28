@@ -78,7 +78,10 @@ export function ProjectCard({ project }) {
         >
           Read case study
           <span className="sr-only">: {project.title}</span>
-          <ArrowRight aria-hidden="true" className="size-3" />
+          <ArrowRight
+            aria-hidden="true"
+            className="size-3 transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </article>

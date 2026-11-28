@@ -6,6 +6,7 @@ import myImgWebp from "@/assets/foto-personal.webp";
 export function ScrollCompanion() {
   const [activeId, setActiveId] = useState(companionStops[0].id);
   const [visible, setVisible] = useState(true);
+  const [mobileHidden, setMobileHidden] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -57,21 +58,34 @@ export function ScrollCompanion() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!visible) return undefined;
+
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    setMobileHidden(false);
+
+    if (!mobile) return undefined;
+
+    const timer = window.setTimeout(() => setMobileHidden(true), 3200);
+    return () => window.clearTimeout(timer);
+  }, [activeId, visible]);
+
   const stop = companionStops.find((item) => item.id === activeId);
-  const hidden = !visible || activeId === "top" || activeId === "contact";
+  const hidden =
+    !visible || mobileHidden || activeId === "top" || activeId === "contact";
 
   if (hidden) return null;
 
   return (
     <aside
       aria-label="Portfolio companion"
-      className="fixed bottom-[calc(1rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 hidden items-end gap-2 md:bottom-6 md:right-6 md:flex"
+      className="fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-6 md:right-6"
     >
       <button
         type="button"
         onClick={() => setVisible(false)}
         aria-label="Hide companion"
-        className="absolute -right-1 -top-2 z-10 grid size-7 place-items-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="absolute -right-1 -top-1 z-10 grid size-6 place-items-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:-top-2 md:size-7"
       >
         <X aria-hidden="true" className="size-3.5" />
       </button>
@@ -85,7 +99,7 @@ export function ScrollCompanion() {
       </div>
 
       <div className="animate-companion-in">
-        <div className="animate-float companion-ring relative size-14 rounded-full p-[3px] md:size-16">
+        <div className="animate-float companion-ring relative size-11 rounded-full p-[3px] md:size-16">
           <div className="size-full rounded-full bg-background p-[2px]">
             <img
               src={myImgWebp}

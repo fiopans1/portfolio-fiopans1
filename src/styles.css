@@ -283,6 +283,15 @@
     animation: float 5s ease-in-out infinite;
   }
 
+  .timeline-tree__progress {
+    transform: scaleY(var(--timeline-progress, 0));
+    transition: transform 120ms linear;
+  }
+
+  .animate-node-pop {
+    animation: node-pop 0.45s cubic-bezier(0.22, 0.7, 0.24, 1) both;
+  }
+
   .ai-ghost::before {
     content: "AI";
     position: absolute;
@@ -355,6 +364,20 @@
 
   50% {
     transform: translateY(-4px);
+  }
+}
+
+@keyframes node-pop {
+  0% {
+    transform: scale(0.82);
+  }
+
+  60% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
   }
 }
 

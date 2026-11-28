@@ -31,9 +31,9 @@ export function Toolkit() {
                 return (
                   <li
                     key={skill.name}
-                    className="flex items-center gap-3 text-sm text-foreground/75"
+                    className="group flex items-center gap-3 text-sm text-foreground/75"
                   >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-card text-primary">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
                       <Icon aria-hidden="true" className="size-4" />
                     </span>
                     {skill.name}

@@ -35,6 +35,23 @@ export const projects = [
       "Backend-first task and team management platform with a Spring Boot REST API, Spring Security authentication, relational data, and a focused React client.",
     highlight:
       "It shows my core combination: Java backend architecture, security, and data, with a React frontend that stays deliberate and practical.",
+    systemNotes: [
+      {
+        label: "API surface",
+        detail:
+          "REST endpoints grouped by tasks, lists, and team workspaces, with controllers separated from service and persistence logic.",
+      },
+      {
+        label: "Security model",
+        detail:
+          "Spring Security with classic credentials and OAuth2, HttpOnly cookies, and authorization around shared team resources.",
+      },
+      {
+        label: "Data & delivery",
+        detail:
+          "Relational schema for users, teams, tasks, and lists; Docker-based tooling for local and deployment workflows.",
+      },
+    ],
     ghLink: "https://github.com/fiopans1/task-manager",
     demoLink: "https://taskmanager.fiopans1.com",
     detailMarkdown: taskManagerMarkdown,
@@ -58,6 +75,23 @@ export const projects = [
       "Multi-provider LLM workspace with a FastAPI backend, provider abstraction, real-time configuration, and a focused comparison interface.",
     highlight:
       "It demonstrates advanced AI integration, clean provider abstraction, and the backend/API design needed to make multiple LLMs usable in one product.",
+    systemNotes: [
+      {
+        label: "Provider abstraction",
+        detail:
+          "A FastAPI layer normalizes OpenAI, Anthropic, Gemini, and Ollama behind a consistent request model.",
+      },
+      {
+        label: "Runtime control",
+        detail:
+          "Per-request parameters, side-by-side execution, and persistent conversations without coupling provider logic to the UI.",
+      },
+      {
+        label: "AI operations",
+        detail:
+          "Centralized provider configuration and a clean boundary between model orchestration and the comparison interface.",
+      },
+    ],
     ghLink: "https://github.com/fiopans1/sandbox-ai",
     detailMarkdown: sandboxAIMarkdown,
   },
@@ -73,6 +107,23 @@ export const projects = [
       "Personal site rebuilt around Tailwind CSS v4 and shadcn/ui, with light/dark themes, accessible interactions, and a maintainable React structure.",
     highlight:
       "It shows the frontend side of my range: design systems, accessibility, and a clean React structure without losing the backend-first focus.",
+    systemNotes: [
+      {
+        label: "Content model",
+        detail:
+          "Data-driven projects, markdown case studies, and route-level SEO metadata.",
+      },
+      {
+        label: "Frontend system",
+        detail:
+          "Tailwind v4 tokens, shadcn/ui primitives, and accessible theme-aware components.",
+      },
+      {
+        label: "Delivery",
+        detail:
+          "Static-first React SPA with lazy routes, responsive PDF rendering, and automated production builds.",
+      },
+    ],
     ghLink: "https://github.com/fiopans1/portfolio-fiopans1",
     demoLink: "https://fiopans1.com",
     detailMarkdown: portfolioMarkdown,
@@ -89,6 +140,22 @@ export const projects = [
       "A broad collection of academic builds covering algorithms, systems, databases, networking, AI, and the foundations behind backend engineering.",
     highlight:
       "It demonstrates the technical base under my backend work: data structures, databases, low-level systems, and disciplined problem solving.",
+    systemNotes: [
+      {
+        label: "Core fundamentals",
+        detail:
+          "Algorithms, data structures, databases, networks, and systems programming.",
+      },
+      {
+        label: "Language range",
+        detail: "Java, C, Python, and SQL applied across academic projects.",
+      },
+      {
+        label: "Backend base",
+        detail:
+          "The theory and implementation habits behind the production backend work.",
+      },
+    ],
     ghLink: "https://github.com/fiopans1/practicas_carrera",
     detailMarkdown: universityMarkdown,
   },
@@ -104,6 +171,22 @@ export const projects = [
       "Hackathon automation project for code analysis, reporting, CI, and notifications, built with a strong delivery mindset.",
     highlight:
       "It shows rapid execution under pressure, automation-first thinking, and a pragmatic approach to developer tooling.",
+    systemNotes: [
+      {
+        label: "Automation",
+        detail:
+          "Python pipeline around Codee analysis, report generation, and CI notifications.",
+      },
+      {
+        label: "Reporting",
+        detail: "Readable HTML summaries instead of raw analyzer output.",
+      },
+      {
+        label: "Delivery",
+        detail:
+          "Rapid execution under hackathon constraints with a working end-to-end flow.",
+      },
+    ],
     ghLink: "https://github.com/fiopans1/HACKUDC2024-CODEE",
     demoLink: "https://fiopans1.github.io/HACKUDC2024-CODEE",
     detailMarkdown: hackudcMarkdown,

@@ -114,13 +114,15 @@ The project uses **pnpm**; `pnpm-lock.yaml` is the source of truth for dependenc
 ## 🛠️ Key Improvements and Changes
 
 - 🎨 Clean, typographic design built with Tailwind CSS v4 and custom design tokens.
-- 🧭 A kinetic stack marquee and a companion avatar that follows the Home sections.
+- 🧭 A kinetic stack marquee and a companion avatar that follows the Home sections, with a compact mobile version that auto-hides after each section.
+- 🌳 Animated experience tree with a scroll-driven line, node reveals, and staggered content.
 - 🌗 Light and dark themes with system preference, persistence, and an accessible header toggle.
 - 🧩 shadcn/ui primitives for buttons, badges, form fields, sheets, separators, spinners, and toasts.
+- 🧱 Backend system notes in every project case study: API surface, security, data, and delivery decisions.
 - 📱 iPhone/Safari support: safe-area insets, notch/Dynamic Island spacing, 44px touch targets, and no input auto-zoom.
 - ♿ Visible keyboard focus, skip link, semantic headings, labeled form fields, and reduced-motion support.
-- ⚡ Lazy-loaded resume route and responsive PDF scaling.
-- 🔍 Route-level SEO metadata and structured data.
+- ⚡ Lazy-loaded resume and project-detail routes, deferred EmailJS loading, and responsive PDF scaling.
+- 🔍 Route-level SEO metadata, structured data, `llms.txt`, and a valid ARD discovery manifest.
 - 📦 Modular feature components with centralized content and configuration data.
 - 🤖 Dedicated AI engineering section explaining how LLMs support architecture, implementation, testing, and review.
 

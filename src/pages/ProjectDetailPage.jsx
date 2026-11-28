@@ -125,6 +125,36 @@ const ProjectDetailPage = () => {
           </p>
         </aside>
       </div>
+
+      {project.systemNotes?.length > 0 && (
+        <section
+          className="mt-16 border-t border-border pt-10"
+          aria-labelledby="system-notes-title"
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="system-notes-title"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl"
+            >
+              System notes
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              The backend decisions and delivery details behind the case study.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {project.systemNotes.map((note) => (
+              <div key={note.label} className="border-t border-border pt-4">
+                <p className="text-xs font-medium text-primary">{note.label}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {note.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </Container>
   );
 };

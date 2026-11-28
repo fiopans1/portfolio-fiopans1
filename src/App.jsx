@@ -9,9 +9,9 @@ import ScrollToTop from "@/components/utils/ScrollToTop";
 import { useTheme } from "@/providers/theme-context";
 import HomePage from "@/pages/HomePage";
 import ProjectsPage from "@/pages/ProjectsPage";
-import ProjectDetailPage from "@/pages/ProjectDetailPage";
 
 const ResumePage = lazy(() => import("@/pages/ResumePage"));
+const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage"));
 
 function App() {
   const { theme } = useTheme();

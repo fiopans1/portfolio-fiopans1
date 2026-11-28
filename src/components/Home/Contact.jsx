@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
 import { emailjsConfig } from "@/config/emailjs";
@@ -20,6 +19,7 @@ export function Contact() {
     setIsSending(true);
 
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       const result = await emailjs.sendForm(
         emailjsConfig.serviceId,
         emailjsConfig.templateId,
