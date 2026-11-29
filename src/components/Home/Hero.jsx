@@ -55,7 +55,7 @@ export function Hero() {
           <div className="animate-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:240ms]">
             <Button asChild size="lg">
               <Link to="/projects">
-                View backend work
+                View selected work
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>

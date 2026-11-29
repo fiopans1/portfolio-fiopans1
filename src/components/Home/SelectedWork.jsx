@@ -15,8 +15,8 @@ export function SelectedWork() {
     >
       <SectionHeading
         id="selected-work-title"
-        title="Selected backend work"
-        description="A Spring Security task platform, a multi-provider LLM workspace, and this site. Different stacks, one priority: make the backend hold."
+        title="Selected work"
+        description="A native Rust terminal, a self-hosted Spring task platform, and a multi-LLM workspace. Three different engineering problems."
         action={
           <Button asChild variant="outline" size="sm">
             <Link to="/projects">All projects</Link>

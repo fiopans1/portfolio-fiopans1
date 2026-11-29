@@ -10,11 +10,12 @@
 
 ## Pages
 
-- [Home](https://fiopans1.com/): profile, selected backend work, toolkit, experience, and contact.
-- [Projects](https://fiopans1.com/projects): backend-focused case studies with stack and system notes.
+- [Home](https://fiopans1.com/): profile, selected work, toolkit, experience, and contact.
+- [Projects](https://fiopans1.com/projects): project case studies with stack and system notes.
 - [Resume](https://fiopans1.com/resume): one-page CV preview and download.
-- [Task Manager](https://fiopans1.com/projects/task-manager): Spring Boot REST API, Spring Security, and a React client.
-- [Sandbox AI](https://fiopans1.com/projects/sandbox-ai): multi-provider LLM backend and comparison interface.
+- [F-Terminal](https://fiopans1.com/projects/f-terminal): native Rust terminal with PTY, GPU rendering, Git, code review, and agent mode.
+- [Task Manager](https://fiopans1.com/projects/task-manager): self-hosted Spring Boot task platform with session/JWT security and a React workspace.
+- [Sandbox AI](https://fiopans1.com/projects/sandbox-ai): multi-provider LLM workspace with streamed responses and per-user settings.
 - [Portfolio](https://fiopans1.com/projects/portfolio-fiopans1): React, Tailwind CSS, shadcn/ui, accessibility, and theming.
 
 ## Contact

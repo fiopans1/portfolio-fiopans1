@@ -13,43 +13,89 @@ import universityMarkdown from "../content/projects/university-projects.md?raw";
 import sandboxAI from "../assets/projects/sandbox-ai.png";
 import sandboxAIWebp from "../assets/projects/sandbox-ai.webp";
 import sandboxAIMarkdown from "../content/projects/sandbox-ai.md?raw";
+import fTerminal from "../assets/projects/f-terminal.png";
+import fTerminalWebp from "../assets/projects/f-terminal.webp";
+import fTerminalMarkdown from "../content/projects/f-terminal.md?raw";
 
 export const projects = [
   {
+    slug: "f-terminal",
+    year: "2026",
+    imgPath: fTerminal,
+    imgWebp: fTerminalWebp,
+    title: "F-Terminal",
+    subtitle: "Native GPU terminal for Git and agent workflows",
+    tags: [
+      "Rust",
+      "wgpu",
+      "PTY",
+      "Git",
+      "Code Review",
+      "Agent Mode",
+      "macOS",
+      "Linux",
+      "Windows",
+    ],
+    description:
+      "A native, cross-platform terminal written in Rust with a real PTY, GPU rendering, splits, a file explorer, Git manager, code review, and agent supervision.",
+    highlight:
+      "It is the lowest-level project here: a real PTY, a VT parser, GPU rendering, and native workflows for Git and coding agents.",
+    systemNotes: [
+      {
+        label: "Terminal core",
+        detail:
+          "Real PTY and VT parser, shell profiles, split panes, scrollback search, and autocomplete.",
+      },
+      {
+        label: "Native rendering",
+        detail:
+          "Rust + wgpu + glyphon + cosmic-text; no Electron or web runtime.",
+      },
+      {
+        label: "Git & agents",
+        detail:
+          "Per-terminal Git footer, code review window, Git manager, and supervision of Claude Code, Codex, OpenCode, and Junie.",
+      },
+    ],
+    ghLink: "https://github.com/fiopans1/F-Terminal",
+    detailMarkdown: fTerminalMarkdown,
+  },
+  {
     slug: "task-manager",
-    year: "2025",
+    year: "2026",
     imgPath: taskManager,
     imgWebp: taskManagerWebp,
     title: "Task Manager",
-    subtitle: "Spring Boot REST API + React client",
+    subtitle: "Self-hosted task and team platform",
     tags: [
-      "Java",
-      "Spring Boot",
+      "Java 27",
+      "Spring Boot 4.2",
       "Spring Security",
-      "REST APIs",
-      "MySQL",
-      "React",
+      "Spring Data JPA",
+      "SQLite",
+      "React 19",
+      "Tailwind CSS",
       "Docker",
     ],
     description:
-      "A Spring Boot task and team platform with Spring Security, OAuth2, REST APIs, and a React client.",
+      "A self-hosted workspace for tasks, lists, calendar, teams, and time tracking, with session/JWT security and OAuth2 login.",
     highlight:
-      "It is the closest thing here to my day job: Spring Security, a REST API, and a React client that has to stay honest about state.",
+      "It is the closest thing here to my day job: Spring Security, a real backend, and a React workspace that has to stay honest about state.",
     systemNotes: [
-      {
-        label: "API surface",
-        detail:
-          "REST endpoints grouped by tasks, lists, and team workspaces, with controllers separated from service and persistence logic.",
-      },
       {
         label: "Security model",
         detail:
-          "Spring Security with classic credentials and OAuth2, HttpOnly cookies, and authorization around shared team resources.",
+          "HttpOnly session cookies, signed JWT access and refresh tokens, CSRF protection, OAuth2 providers, and idle-session handling.",
       },
       {
-        label: "Data & delivery",
+        label: "Backend & data",
         detail:
-          "Relational schema for users, teams, tasks, and lists; Docker-based tooling for local and deployment workflows.",
+          "Spring Boot 4.2, Spring Data JPA, SQLite, paginated search, team workspaces, and feature flags.",
+      },
+      {
+        label: "Delivery",
+        detail:
+          "React 19, Vite, Tailwind and shadcn/Radix, Redux Toolkit, Caddy packaging, and multi-arch Docker builds.",
       },
     ],
     ghLink: "https://github.com/fiopans1/task-manager",
@@ -58,38 +104,38 @@ export const projects = [
   },
   {
     slug: "sandbox-ai",
-    year: "2025",
+    year: "2026",
     imgPath: sandboxAI,
     imgWebp: sandboxAIWebp,
     title: "Sandbox AI",
-    subtitle: "Multi-LLM backend + comparison UI",
+    subtitle: "Multi-provider LLM workspace",
     tags: [
-      "Python",
       "FastAPI",
-      "LLM APIs",
+      "Python",
+      "SQLite",
       "LangChain",
-      "React",
-      "Docker",
+      "React 19",
+      "SSE",
     ],
     description:
-      "A FastAPI workspace for putting OpenAI, Anthropic, Gemini, and local Ollama models side by side.",
+      "A FastAPI + React workspace for chatting with OpenAI, Anthropic, and Google AI Studio models, with streamed responses and per-user settings.",
     highlight:
-      "It is where I pushed the backend into a new domain: multiple providers, one abstraction, and a UI that makes the differences visible.",
+      "It is where I put several providers behind one backend contract and kept the model differences visible to the user.",
     systemNotes: [
       {
         label: "Provider abstraction",
         detail:
-          "A FastAPI layer normalizes OpenAI, Anthropic, Gemini, and Ollama behind a consistent request model.",
+          "One FastAPI contract for OpenAI, Anthropic, and Google AI Studio, with per-user model and provider settings.",
       },
       {
-        label: "Runtime control",
+        label: "Security & data",
         detail:
-          "Per-request parameters, side-by-side execution, and persistent conversations without coupling provider logic to the UI.",
+          "HttpOnly session cookies, CSRF protection, encrypted per-user API keys, and SQLite conversation history.",
       },
       {
-        label: "AI operations",
+        label: "Streaming",
         detail:
-          "Centralized provider configuration and a clean boundary between model orchestration and the comparison interface.",
+          "SSE responses, persistent conversations, and a React 19 client that handles model and provider state.",
       },
     ],
     ghLink: "https://github.com/fiopans1/sandbox-ai",

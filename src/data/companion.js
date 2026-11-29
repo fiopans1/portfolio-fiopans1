@@ -8,7 +8,7 @@ export const companionStops = [
     id: "selected-work",
     title: "Selected work",
     message:
-      "A security-heavy task platform, a multi-LLM workspace, and this site. Three different backend problems.",
+      "A native Rust terminal, a self-hosted Spring task platform, and a multi-LLM workspace. Three different engineering problems.",
   },
   {
     id: "about",
