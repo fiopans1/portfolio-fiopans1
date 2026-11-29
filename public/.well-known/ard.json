@@ -6,13 +6,12 @@
       "displayName": "Diego Suárez Ramos — Backend Developer Portfolio",
       "type": "text/html",
       "url": "https://fiopans1.com/",
-      "description": "Portfolio of Diego Suárez Ramos, a backend developer with frontend skills. Focused on Java, Spring Boot, Spring Security, data, REST APIs, and advanced AI-assisted engineering.",
+      "description": "Portfolio of Diego Suárez Ramos, a backend developer with frontend skills. Focused on Java, Spring Boot, Spring Security, data, and REST APIs.",
       "tags": [
         "backend",
         "java",
         "spring-boot",
         "spring-security",
-        "ai-assisted-development",
         "portfolio"
       ],
       "capabilities": [
@@ -20,13 +19,11 @@
         "Java",
         "SpringBoot",
         "SpringSecurity",
-        "RESTAPIs",
-        "AIEngineering"
+        "RESTAPIs"
       ],
       "representativeQueries": [
         "find a backend developer with Java and Spring Boot experience",
-        "show me Spring Security and REST API case studies",
-        "who builds robust backend systems with AI-assisted workflows"
+        "show me Spring Security and REST API case studies"
       ]
     }
   ]

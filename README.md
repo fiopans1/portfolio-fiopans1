@@ -13,7 +13,7 @@
 
 ## ✨ Description
 
-This is the **personal portfolio of fiopans1**, a **backend developer with frontend skills**. The content is centered on Java and Spring backend engineering, with frontend range through React and jQuery and an advanced, reviewed AI-assisted workflow.
+This is the **personal portfolio of fiopans1**, a **backend developer with frontend skills**. The content is centered on Java and Spring backend engineering, with frontend range through React and jQuery.
 
 The site is a React SPA with a small, reusable UI layer, content-driven project pages, SEO metadata per route, and a PDF resume viewer. The interface was rebuilt around **Tailwind CSS v4** and **shadcn/ui**, with a custom editorial design system, a kinetic stack band, and a scroll companion that follows the Home journey.
 
@@ -89,7 +89,7 @@ src/
 ├─ components/
 │  ├─ ui/           shadcn/ui primitives and small wrappers
 │  ├─ layout/       site header, mobile navigation sheet, footer
-│  ├─ Home/         home sections, stack marquee, AI workflow and scroll companion
+│  ├─ Home/         home sections, stack marquee and scroll companion
 │  └─ Projects/     project cards, grids, images, markdown renderer
 ├─ config/          client-side service configuration
 ├─ content/         markdown case studies
@@ -123,9 +123,8 @@ The project uses **pnpm**; `pnpm-lock.yaml` is the source of truth for dependenc
 - 📱 iPhone/Safari support: safe-area insets, notch/Dynamic Island spacing, 44px touch targets, and no input auto-zoom.
 - ♿ Visible keyboard focus, skip link, semantic headings, labeled form fields, and reduced-motion support.
 - ⚡ Lazy-loaded resume and project-detail routes, deferred EmailJS loading, and responsive PDF scaling.
-- 🔍 Route-level SEO metadata, structured data, `llms.txt`, and a valid ARD discovery manifest.
+- 🔍 Route-level SEO metadata and structured data.
 - 📦 Modular feature components with centralized content and configuration data.
-- 🤖 Dedicated AI engineering section explaining how LLMs support architecture, implementation, testing, and review.
 
 ---
 

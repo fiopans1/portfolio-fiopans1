@@ -5,7 +5,6 @@ import StackMarquee from "@/components/Home/StackMarquee";
 import SelectedWork from "@/components/Home/SelectedWork";
 import About from "@/components/Home/About";
 import Toolkit from "@/components/Home/Toolkit";
-import AiSection from "@/components/Home/AiSection";
 import Timeline from "@/components/Home/Timeline";
 import Contact from "@/components/Home/Contact";
 import ScrollCompanion from "@/components/Home/ScrollCompanion";
@@ -17,7 +16,7 @@ const HomePage = () => {
       <Seo
         url="/"
         type="profile"
-        keywords="Diego Suárez Ramos portfolio, backend developer portfolio, Java Spring Boot developer, Spring Security, backend engineer with frontend skills, AI-assisted development, software engineer Spain"
+        keywords="Diego Suárez Ramos portfolio, backend developer portfolio, Java Spring Boot developer, Spring Security, backend engineer with frontend skills, software engineer Spain"
         jsonLd={[
           websiteJsonLd(),
           personJsonLd(),
@@ -31,7 +30,6 @@ const HomePage = () => {
         <SelectedWork />
         <About />
         <Toolkit />
-        <AiSection />
         <Timeline />
       </Container>
 

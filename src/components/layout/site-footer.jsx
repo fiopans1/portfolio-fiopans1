@@ -15,7 +15,7 @@ export function SiteFooter() {
             {site.shortName}
           </Link>
           <p className="mt-1.5 text-sm text-paper/55">
-            Backend engineering, frontend range, AI with intent.
+            Backend engineering, frontend range, product focus.
           </p>
         </div>
 

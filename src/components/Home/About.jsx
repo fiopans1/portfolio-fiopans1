@@ -14,9 +14,9 @@ const focusAreas = [
       "React and jQuery skills to keep the product usable without losing the backend focus.",
   },
   {
-    title: "AI-assisted delivery",
+    title: "Reliable delivery",
     description:
-      "LLMs used to explore, test, and review, with human judgment in the loop.",
+      "Clear APIs, data, and pragmatic delivery from design to production.",
   },
 ];
 
@@ -42,10 +42,9 @@ export function About() {
             make the backend solid first.
           </p>
           <p>
-            I studied Computer Engineering at the University of A Coruña. I use
-            advanced AI workflows to explore architecture, accelerate
-            implementation, and harden the result—always with human review and
-            production constraints in mind.
+            I studied Computer Engineering at the University of A Coruña. I also
+            use AI tools pragmatically for implementation, testing, and
+            review—with engineering judgment staying human.
           </p>
           <p>
             Outside of work, I balance things with video games and the gym. They

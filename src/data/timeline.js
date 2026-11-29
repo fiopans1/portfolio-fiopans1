@@ -7,7 +7,7 @@ export const timeline = [
     period: "April 2026 – Present",
     current: true,
     details:
-      "Backend development with Java, Spring Boot, Spring Security, REST APIs, and relational databases. Frontend work with React and jQuery, plus AI-assisted implementation and review.",
+      "Backend development with Java, Spring Boot, Spring Security, REST APIs, and relational databases. Frontend work with React and jQuery when needed.",
   },
   {
     id: "denodo-junior-developer",

@@ -5,7 +5,7 @@ export const stackTicker = [
   "JPA / Hibernate",
   "REST APIs",
   "Maven",
+  "OAuth2 / JWT",
   "jQuery",
   "React",
-  "AI-assisted engineering",
 ];

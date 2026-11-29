@@ -30,9 +30,9 @@ function ResumePage() {
     <Container className="pb-24 pt-12 sm:pt-16">
       <Seo
         title="Resume"
-        description="View and download the CV of Diego Suárez Ramos – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and advanced AI-assisted workflows."
+        description="View and download the CV of Diego Suárez Ramos – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills."
         url="/resume"
-        keywords="Diego Suárez Ramos CV, fiopans1 resume, backend developer CV, Java Spring Boot resume, Spring Security, jQuery, AI-assisted development"
+        keywords="Diego Suárez Ramos CV, fiopans1 resume, backend developer CV, Java Spring Boot resume, Spring Security, jQuery"
         jsonLd={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Resume", path: "/resume" },
@@ -41,7 +41,7 @@ function ResumePage() {
 
       <PageHeader
         title="Resume"
-        description="A one-page overview of my backend experience, frontend range, and AI-assisted workflow."
+        description="A one-page overview of my backend experience and frontend range."
         action={
           <Button asChild size="sm">
             <a href={pdf} target="_blank" rel="noopener noreferrer">

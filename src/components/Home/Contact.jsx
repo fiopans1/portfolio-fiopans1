@@ -59,8 +59,7 @@ export function Contact() {
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-7 text-paper/60">
             Have a backend problem to solve, a product to ship, or a team that
-            needs frontend range and AI-assisted delivery? Send a message, or
-            write directly to{" "}
+            needs frontend range? Send a message, or write directly to{" "}
             <a
               href={`mailto:${site.email}`}
               className="text-brand-light underline decoration-brand-light/30 underline-offset-4 transition-colors hover:decoration-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"

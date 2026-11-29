@@ -19,20 +19,13 @@ export const companionStops = [
   {
     id: "toolkit",
     title: "Toolkit",
-    message:
-      "Spring Boot, Security, JPA, REST, data, and an AI-assisted delivery workflow.",
-  },
-  {
-    id: "ai",
-    title: "AI workflow",
-    message:
-      "I use AI to explore architectures, accelerate implementation, and harden the result with review.",
+    message: "Spring Boot, Security, JPA, REST, data, and frontend delivery.",
   },
   {
     id: "experience",
     title: "Experience",
     message:
-      "Production backend work across Java, Spring, security, data, and AI-assisted delivery.",
+      "Production backend work across Java, Spring, security, data, and delivery.",
   },
   {
     id: "contact",

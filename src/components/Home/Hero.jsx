@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Download, Sparkles } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { site } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import SocialLinks from "@/components/ui/social-links";
@@ -10,7 +10,7 @@ import myImgWebp from "@/assets/foto-personal.webp";
 const quickFacts = [
   { value: "Backend", label: "Core discipline" },
   { value: "Java + Spring", label: "Daily stack" },
-  { value: "AI-assisted", label: "Delivery workflow" },
+  { value: "Product", label: "End-to-end delivery" },
 ];
 
 export function Hero() {
@@ -44,8 +44,8 @@ export function Hero() {
 
           <p className="animate-rise mt-7 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8 [animation-delay:160ms]">
             I design and build backend systems with Java and Spring, bring
-            frontend skills when the product needs them, and use AI
-            deliberately to ship more robust software.
+            frontend skills when the product needs them, and keep delivery
+            clear, secure, and maintainable.
           </p>
 
           <div className="animate-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:240ms]">
@@ -61,13 +61,6 @@ export function Hero() {
                 Download CV
               </a>
             </Button>
-            <a
-              href="#ai"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              <Sparkles aria-hidden="true" className="size-3.5" />
-              How I use AI
-            </a>
           </div>
 
           <dl className="animate-rise mt-12 grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-3 [animation-delay:320ms]">

@@ -1,11 +1,4 @@
-import {
-  BrainCircuit,
-  Braces,
-  FlaskConical,
-  KeyRound,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { Braces, KeyRound } from "lucide-react";
 import {
   FaCss3Alt,
   FaDatabase,
@@ -77,16 +70,6 @@ export const skillGroups = [
       { name: "Git", icon: FaGitAlt },
       { name: "Python", icon: FaPython },
       { name: "GitHub Actions", icon: SiGithubactions },
-    ],
-  },
-  {
-    id: "ai",
-    label: "AI engineering",
-    skills: [
-      { name: "AI-assisted coding", icon: Sparkles },
-      { name: "LLM integration", icon: BrainCircuit },
-      { name: "Test generation", icon: FlaskConical },
-      { name: "Architecture review", icon: ShieldCheck },
     ],
   },
 ];

@@ -2,10 +2,10 @@ export const siteMetadata = {
   SITE_NAME: "Diego Suárez Ramos | Backend Developer",
   SITE_URL: "https://fiopans1.com",
   DEFAULT_DESCRIPTION:
-    "Portfolio of Diego Suárez Ramos (fiopans1) – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and advanced AI-assisted workflows. Building robust, scalable systems.",
+    "Portfolio of Diego Suárez Ramos (fiopans1) – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills. Building robust, scalable systems.",
   DEFAULT_IMAGE: "https://fiopans1.com/og-image.png",
   DEFAULT_KEYWORDS:
-    "Diego Suárez Ramos, fiopans1, backend developer, Java developer, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, Maven, jQuery, React, AI-assisted development, software engineer, Spain",
+    "Diego Suárez Ramos, fiopans1, backend developer, Java developer, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, Maven, jQuery, React, frontend skills, software engineer, Spain",
 };
 
 const { SITE_URL } = siteMetadata;
@@ -53,8 +53,6 @@ export const personJsonLd = () => ({
     "Docker",
     "React",
     "jQuery",
-    "AI-Assisted Development",
-    "LLM Integration",
   ],
   sameAs: [
     "https://github.com/fiopans1",

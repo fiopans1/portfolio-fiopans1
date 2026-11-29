@@ -11,7 +11,7 @@ const ProjectsPage = () => {
         title="Projects"
         description="Backend-focused projects by Diego Suárez Ramos: Java, Spring Boot, Spring Security, APIs, data, and the frontend needed to ship complete products. Case studies, stack details, and source code."
         url="/projects"
-        keywords="fiopans1 projects, Java backend projects, Spring Boot projects, Spring Security, REST APIs, backend developer portfolio, AI-assisted development"
+        keywords="fiopans1 projects, Java backend projects, Spring Boot projects, Spring Security, REST APIs, backend developer portfolio"
         jsonLd={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Projects", path: "/projects" },

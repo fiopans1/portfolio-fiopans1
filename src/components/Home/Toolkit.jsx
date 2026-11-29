@@ -11,10 +11,10 @@ export function Toolkit() {
       <SectionHeading
         id="toolkit-title"
         title="Toolkit"
-        description="Backend-first tooling, plus the frontend and AI workflow needed to ship complete products."
+        description="Backend-first tooling, plus the frontend and platform skills needed to ship complete products."
       />
 
-      <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {skillGroups.map((group) => (
           <div key={group.id}>
             <h3 className="flex items-center justify-between gap-2 border-b border-border pb-3 text-sm font-semibold text-foreground">

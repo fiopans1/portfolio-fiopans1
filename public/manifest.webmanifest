@@ -1,7 +1,7 @@
 {
   "name": "Diego Suárez Ramos – fiopans1",
   "short_name": "fiopans1",
-  "description": "Backend Developer portfolio of Diego Suárez Ramos, specialized in Java, Spring Boot, Spring Security, and data, with frontend skills and AI-assisted workflows.",
+  "description": "Backend Developer portfolio of Diego Suárez Ramos, specialized in Java, Spring Boot, Spring Security, and data, with frontend skills.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
