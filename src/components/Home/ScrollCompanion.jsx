@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { companionStops } from "@/data/companion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useTypewriter } from "@/hooks/useTypewriter";
 import myImgWebp from "@/assets/foto-personal.webp";
 
 export function ScrollCompanion() {
   const [activeId, setActiveId] = useState(companionStops[0].id);
   const [visible, setVisible] = useState(true);
   const [mobileHidden, setMobileHidden] = useState(false);
+  const [bubbleHidden, setBubbleHidden] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     let frame = 0;
@@ -41,6 +45,10 @@ export function ScrollCompanion() {
         "--companion-progress",
         `${(progress * 360).toFixed(1)}deg`,
       );
+      document.documentElement.style.setProperty(
+        "--companion-top",
+        `${Math.round(window.innerHeight * (0.18 + progress * 0.54))}px`,
+      );
     };
 
     const onScroll = () => {
@@ -63,23 +71,31 @@ export function ScrollCompanion() {
 
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     setMobileHidden(false);
+    setBubbleHidden(false);
 
-    if (!mobile) return undefined;
+    const timer = window.setTimeout(() => {
+      setBubbleHidden(true);
+      if (mobile) setMobileHidden(true);
+    }, 5200);
 
-    const timer = window.setTimeout(() => setMobileHidden(true), 3200);
     return () => window.clearTimeout(timer);
   }, [activeId, visible]);
 
   const stop = companionStops.find((item) => item.id === activeId);
   const hidden =
     !visible || mobileHidden || activeId === "top" || activeId === "contact";
+  const message = stop?.message ?? "";
+  const typedMessage = useTypewriter(message, {
+    enabled: !reducedMotion && !hidden,
+  });
+  const isTyping = typedMessage.length < message.length;
 
   if (hidden) return null;
 
   return (
     <aside
       aria-label="Portfolio companion"
-      className="fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-6 md:right-6"
+      className="companion-anchor fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-auto md:right-6"
     >
       <button
         type="button"
@@ -90,13 +106,28 @@ export function ScrollCompanion() {
         <X aria-hidden="true" className="size-3.5" />
       </button>
 
-      <div
-        aria-hidden="true"
-        key={activeId}
-        className="animate-bubble hidden max-w-60 rounded-2xl border border-border bg-card/95 px-4 py-3 text-sm font-medium leading-5 text-foreground shadow-xl backdrop-blur md:block"
-      >
-        {stop?.message}
-      </div>
+      {!bubbleHidden && (
+        <div
+          aria-hidden="true"
+          key={activeId}
+          className="animate-bubble relative max-w-[13.5rem] rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-xl backdrop-blur md:max-w-72"
+        >
+          <p className="text-[11px] font-medium text-primary">{stop?.title}</p>
+          <p className="mt-1 min-h-[3.75rem] text-xs leading-5 text-foreground md:min-h-[3.5rem] md:text-sm md:leading-6">
+            {typedMessage}
+            <span
+              aria-hidden="true"
+              className={`ml-0.5 inline-block h-3 w-px bg-primary align-[-2px] ${
+                isTyping ? "animate-pulse" : "opacity-0"
+              }`}
+            />
+          </p>
+          <span
+            aria-hidden="true"
+            className="absolute -right-1.5 bottom-4 size-3 rotate-45 border-b border-r border-border bg-card"
+          />
+        </div>
+      )}
 
       <div className="animate-companion-in">
         <div className="animate-float companion-ring relative size-11 rounded-full p-[3px] md:size-16">

@@ -114,8 +114,9 @@ The project uses **pnpm**; `pnpm-lock.yaml` is the source of truth for dependenc
 ## 🛠️ Key Improvements and Changes
 
 - 🎨 Clean, typographic design built with Tailwind CSS v4 and custom design tokens.
-- 🧭 A kinetic stack marquee and a companion avatar that follows the Home sections, with a compact mobile version that auto-hides after each section.
+- 🧭 A kinetic stack marquee and a companion avatar built from the portrait that travels along the page, types contextual explanations, and hides its bubble after each section. Its compact mobile version auto-hides until the next section.
 - 🌳 Animated experience tree with a scroll-driven line, node reveals, and staggered content.
+- 💬 Typewriter companion messages that explain the current section on arrival.
 - 🌗 Light and dark themes with system preference, persistence, and an accessible header toggle.
 - 🧩 shadcn/ui primitives for buttons, badges, form fields, sheets, separators, spinners, and toasts.
 - 🧱 Backend system notes in every project case study: API surface, security, data, and delivery decisions.

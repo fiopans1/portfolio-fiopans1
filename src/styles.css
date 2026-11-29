@@ -111,6 +111,7 @@
 
   --grid-line: rgb(20 32 27 / 0.05);
   --companion-progress: 0deg;
+  --companion-top: 18vh;
 }
 
 .dark {
@@ -288,6 +289,13 @@
     transition: transform 120ms linear;
   }
 
+  @media (min-width: 768px) {
+    .companion-anchor {
+      top: max(var(--companion-top, 18vh), 8.5rem);
+      bottom: auto;
+    }
+  }
+
   .animate-node-pop {
     animation: node-pop 0.45s cubic-bezier(0.22, 0.7, 0.24, 1) both;
   }
@@ -359,11 +367,11 @@
 @keyframes float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(-1deg);
   }
 
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-4px) rotate(1deg);
   }
 }
 
