@@ -12,7 +12,7 @@ Sandbox AI is an interactive playground designed to centralize, configure, and e
 
 ## Why this project matters
 
-It demonstrates my ability to integrate and abstract multiple AI APIs, manage complex multi-model UI states, and build practical tools that optimize prompt engineering and model selection workflow.
+It is where I learned to put several providers behind one contract without letting their differences leak into the UI.
 
 ## Highlights
 

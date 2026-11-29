@@ -12,7 +12,7 @@ This repository groups the academic projects I completed during my Computer Engi
 
 ## Why this project matters
 
-It shows the technical base behind my backend work: different languages, core computer science subjects, and a lot of hands-on practice.
+It is the base behind the backend work: different languages, core computer science, and a lot of hands-on practice.
 
 ## Highlights
 

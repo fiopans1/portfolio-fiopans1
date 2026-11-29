@@ -55,11 +55,12 @@ export function Contact() {
             id="contact-title"
             className="max-w-md font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl"
           >
-            Let&apos;s build something that lasts.
+            Let&apos;s build the part that has to last.
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-7 text-paper/60">
-            Have a backend problem to solve, a product to ship, or a team that
-            needs frontend range? Send a message, or write directly to{" "}
+            Have a Spring service to untangle, a product to get over the line,
+            or a frontend gap beside the backend? Send a message or write
+            directly to{" "}
             <a
               href={`mailto:${site.email}`}
               className="text-brand-light underline decoration-brand-light/30 underline-offset-4 transition-colors hover:decoration-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"

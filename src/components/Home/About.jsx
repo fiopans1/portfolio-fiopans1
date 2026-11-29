@@ -4,19 +4,19 @@ import SectionHeading from "@/components/ui/section-heading";
 
 const focusAreas = [
   {
-    title: "Backend architecture",
+    title: "Backend systems",
     description:
-      "Java and Spring services designed for clarity, security, and production constraints.",
+      "REST APIs, Spring Security, and data models that survive real use.",
   },
   {
-    title: "Frontend when it matters",
+    title: "Frontend range",
     description:
-      "React and jQuery skills to keep the product usable without losing the backend focus.",
+      "React screens and jQuery views when the interface needs a hand.",
   },
   {
-    title: "Reliable delivery",
+    title: "Delivery",
     description:
-      "Clear APIs, data, and pragmatic delivery from design to production.",
+      "Clear boundaries, reviewed changes, and releases the team can reason about.",
   },
 ];
 
@@ -26,29 +26,31 @@ export function About() {
       <SectionHeading
         id="about-title"
         title="About"
-        description="Backend developer with frontend range."
+        description="Java and Spring at work. React and jQuery when the product asks."
       />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
         <div className="space-y-5 text-[15px] leading-7 text-muted-foreground sm:text-base sm:leading-8">
           <p>
-            I am a backend developer. Java and Spring are where I do my
-            strongest work: APIs, security, data modelling, and the unglamorous
-            decisions that keep systems maintainable.
+            I work on backend product teams, mostly in Java and Spring. My
+            day-to-day is REST APIs, Spring Security, data modelling, and the
+            unglamorous decisions that stop systems from becoming fragile.
           </p>
           <p>
-            I also have frontend skills. I can build a React interface or work
-            on a jQuery view when the product needs it, but my default is to
-            make the backend solid first.
+            I started on the backend and stayed there. When a feature needs a
+            React screen or a jQuery fix, I can take it, but I prefer to get the
+            backend boundaries right first.
           </p>
           <p>
-            I studied Computer Engineering at the University of A Coruña. I also
-            use AI tools pragmatically for implementation, testing, and
-            review—with engineering judgment staying human.
+            I studied Computer Engineering at the University of A Coruña and
+            spent a year on a research grant translating algorithms from Python
+            to C for high-performance computing. I also use AI tools
+            pragmatically for implementation, testing, and review, but the
+            engineering judgment stays mine.
           </p>
           <p>
-            Outside of work, I balance things with video games and the gym. They
-            keep my mind fresh and give me energy for the next problem.
+            Outside of work, I play video games and train at the gym. They keep
+            my head clear for the next problem.
           </p>
           <a
             href={`mailto:${site.email}`}
@@ -60,9 +62,7 @@ export function About() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-foreground">
-            Where I add value
-          </h3>
+          <h3 className="text-sm font-semibold text-foreground">How I work</h3>
           <ul className="mt-4">
             {focusAreas.map((area) => (
               <li

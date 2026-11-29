@@ -12,7 +12,7 @@ Task Manager is a backend-first application to manage personal and shared work t
 
 ## Why this project matters
 
-It reflects the type of product I enjoy building: a solid backend, clear security boundaries, a focused frontend, and features that solve real day-to-day work without unnecessary complexity.
+It is the kind of product I like: a real backend, clear security boundaries, and a UI that gets out of the way.
 
 ## Highlights
 

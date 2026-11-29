@@ -8,24 +8,23 @@ export const companionStops = [
     id: "selected-work",
     title: "Selected work",
     message:
-      "APIs, security, data, and the frontend needed to ship. These are the systems I build.",
+      "A security-heavy task platform, a multi-LLM workspace, and this site. Three different backend problems.",
   },
   {
     id: "about",
     title: "About me",
     message:
-      "Java and Spring are my core. I step into React or jQuery when the product needs it.",
+      "Java and Spring at work. React and jQuery when the interface needs me.",
   },
   {
     id: "toolkit",
     title: "Toolkit",
-    message: "Spring Boot, Security, JPA, REST, data, and frontend delivery.",
+    message: "The tools I actually use, not a list of everything I've touched.",
   },
   {
     id: "experience",
     title: "Experience",
-    message:
-      "Production backend work across Java, Spring, security, data, and delivery.",
+    message: "A UDC research grant, then product teams at Denodo.",
   },
   {
     id: "contact",

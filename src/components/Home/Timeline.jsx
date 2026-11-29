@@ -95,7 +95,7 @@ export function Timeline() {
       <SectionHeading
         id="experience-title"
         title="Experience"
-        description="Where I have worked and what I studied."
+        description="A research grant at UDC, then product teams at Denodo."
       />
 
       <div ref={treeRef} className="timeline-tree relative mt-12">

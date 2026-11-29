@@ -11,7 +11,7 @@ HackUDC 2024 was a hackathon project focused on automating code analysis and tur
 
 ## Why this project matters
 
-It shows that I can build and ship quickly under pressure without losing structure.
+A hackathon is a constraint test: find the shortest path to something useful and still leave structure behind.
 
 ## Highlights
 

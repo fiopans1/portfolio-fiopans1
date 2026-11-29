@@ -32,9 +32,9 @@ export const projects = [
       "Docker",
     ],
     description:
-      "Backend-first task and team management platform with a Spring Boot REST API, Spring Security authentication, relational data, and a focused React client.",
+      "A Spring Boot task and team platform with Spring Security, OAuth2, REST APIs, and a React client.",
     highlight:
-      "It shows my core combination: Java backend architecture, security, and data, with a React frontend that stays deliberate and practical.",
+      "It is the closest thing here to my day job: Spring Security, a REST API, and a React client that has to stay honest about state.",
     systemNotes: [
       {
         label: "API surface",
@@ -72,9 +72,9 @@ export const projects = [
       "Docker",
     ],
     description:
-      "Multi-provider LLM workspace with a FastAPI backend, provider abstraction, real-time configuration, and a focused comparison interface.",
+      "A FastAPI workspace for putting OpenAI, Anthropic, Gemini, and local Ollama models side by side.",
     highlight:
-      "It demonstrates advanced AI integration, clean provider abstraction, and the backend/API design needed to make multiple LLMs usable in one product.",
+      "It is where I pushed the backend into a new domain: multiple providers, one abstraction, and a UI that makes the differences visible.",
     systemNotes: [
       {
         label: "Provider abstraction",
@@ -104,9 +104,9 @@ export const projects = [
     subtitle: "Personal React SPA",
     tags: ["React", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript"],
     description:
-      "Personal site rebuilt around Tailwind CSS v4 and shadcn/ui, with light/dark themes, accessible interactions, and a maintainable React structure.",
+      "This site: React, Tailwind v4, and shadcn/ui, built as a backend-first portfolio with light and dark themes.",
     highlight:
-      "It shows the frontend side of my range: design systems, accessibility, and a clean React structure without losing the backend-first focus.",
+      "It is the frontend counterpart: a system I can design, build, and keep accessible without pretending the backend is the only interesting part.",
     systemNotes: [
       {
         label: "Content model",
@@ -137,9 +137,9 @@ export const projects = [
     subtitle: "Algorithms, systems, and data structures",
     tags: ["Java", "C", "Python", "Algorithms", "Databases"],
     description:
-      "A broad collection of academic builds covering algorithms, systems, databases, networking, AI, and the foundations behind backend engineering.",
+      "Coursework in Java, C, Python, SQL, algorithms, and databases—the base under the backend work.",
     highlight:
-      "It demonstrates the technical base under my backend work: data structures, databases, low-level systems, and disciplined problem solving.",
+      "It is the base I still fall back on when a data structure or database decision needs first principles.",
     systemNotes: [
       {
         label: "Core fundamentals",
@@ -168,9 +168,9 @@ export const projects = [
     subtitle: "Code analysis and reporting tool",
     tags: ["Python", "GitHub Actions", "HTML", "JavaScript", "CSS"],
     description:
-      "Hackathon automation project for code analysis, reporting, CI, and notifications, built with a strong delivery mindset.",
+      "A hackathon tool that turns Codee analysis into automated HTML reports and CI notifications.",
     highlight:
-      "It shows rapid execution under pressure, automation-first thinking, and a pragmatic approach to developer tooling.",
+      "It shows how I work when time is short: automate the boring parts, produce something readable, and ship.",
     systemNotes: [
       {
         label: "Automation",

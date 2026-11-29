@@ -1,6 +1,6 @@
 # Diego Suárez Ramos — Backend Developer
 
-> Backend developer with frontend skills, based in Galicia, Spain. I build Java and Spring Boot systems with a strong focus on security, data, and maintainable architecture. I also work with React and jQuery when the product needs frontend changes.
+> Backend developer at Denodo, based in Galicia, Spain. I build Java and Spring systems with a focus on security, data, and maintainable delivery. I also work with React and jQuery when the product needs a frontend hand.
 
 ## Core focus
 

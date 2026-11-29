@@ -1,11 +1,11 @@
 export const siteMetadata = {
-  SITE_NAME: "Diego Suárez Ramos | Backend Developer",
+  SITE_NAME: "Diego Suárez Ramos | Backend Developer at Denodo",
   SITE_URL: "https://fiopans1.com",
   DEFAULT_DESCRIPTION:
-    "Portfolio of Diego Suárez Ramos (fiopans1) – Backend Developer specialized in Java, Spring Boot, Spring Security, and data, with frontend skills. Building robust, scalable systems.",
+    "Diego Suárez Ramos is a backend developer at Denodo, based in Galicia. He builds Java and Spring systems with a focus on security, data, and maintainable delivery, and brings React and jQuery when the product needs a frontend hand.",
   DEFAULT_IMAGE: "https://fiopans1.com/og-image.png",
   DEFAULT_KEYWORDS:
-    "Diego Suárez Ramos, fiopans1, backend developer, Java developer, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, Maven, jQuery, React, frontend skills, software engineer, Spain",
+    "Diego Suárez Ramos, fiopans1, backend developer, Denodo, Galicia, Java developer, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, Maven, jQuery, React, software engineer Spain",
 };
 
 const { SITE_URL } = siteMetadata;
@@ -30,6 +30,8 @@ export const personJsonLd = () => ({
   alternateName: "fiopans1",
   url: SITE_URL,
   jobTitle: "Backend Developer",
+  description:
+    "Backend developer at Denodo in Galicia. Java, Spring Boot, Spring Security, and data, with React and jQuery when the product needs a frontend hand.",
   worksFor: {
     "@type": "Organization",
     name: "Denodo",

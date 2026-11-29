@@ -13,7 +13,7 @@
 
 ## ✨ Description
 
-This is the **personal portfolio of fiopans1**, a **backend developer with frontend skills**. The content is centered on Java and Spring backend engineering, with frontend range through React and jQuery.
+This is the **personal portfolio of fiopans1**, the site of **Diego Suárez Ramos**, a backend developer at Denodo in Galicia. The content is centered on Java and Spring backend engineering, with frontend range through React and jQuery.
 
 The site is a React SPA with a small, reusable UI layer, content-driven project pages, SEO metadata per route, and a PDF resume viewer. The interface was rebuilt around **Tailwind CSS v4** and **shadcn/ui**, with a custom editorial design system, a kinetic stack band, and a scroll companion that follows the Home journey.
 

@@ -119,7 +119,7 @@ const ProjectDetailPage = () => {
 
           <Separator className="my-8" />
 
-          <h2 className="text-sm font-semibold text-foreground">Why it matters</h2>
+          <h2 className="text-sm font-semibold text-foreground">What it shows</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {project.highlight}
           </p>
@@ -139,7 +139,7 @@ const ProjectDetailPage = () => {
               System notes
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              The backend decisions and delivery details behind the case study.
+              What the backend had to get right—and what I owned.
             </p>
           </div>
 

@@ -8,9 +8,9 @@ import myImg from "@/assets/foto-personal.jpg";
 import myImgWebp from "@/assets/foto-personal.webp";
 
 const quickFacts = [
-  { value: "Backend", label: "Core discipline" },
-  { value: "Java + Spring", label: "Daily stack" },
-  { value: "Product", label: "End-to-end delivery" },
+  { value: "Since 2022", label: "Building software" },
+  { value: "Java + Spring", label: "Main stack" },
+  { value: "Galicia", label: "Home base" },
 ];
 
 export function Hero() {
@@ -29,23 +29,27 @@ export function Hero() {
         <div>
           <p className="animate-rise flex items-center gap-2.5 text-sm text-muted-foreground">
             <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
-            {site.name}, {site.role.toLowerCase()}, based in {site.location}.
+            I&apos;m Diego Suárez Ramos. Backend developer at Denodo, based in
+            Galicia.
           </p>
 
           <h1
             id="hero-title"
-            className="animate-rise mt-5 max-w-3xl font-display text-[clamp(2.8rem,7vw,5.4rem)] font-semibold leading-[0.93] tracking-[-0.045em] text-foreground [animation-delay:80ms]"
+            className="animate-rise mt-5 max-w-3xl font-display text-[clamp(2.8rem,6.5vw,4.8rem)] font-semibold leading-[0.93] tracking-[-0.045em] text-foreground [animation-delay:80ms]"
           >
             <span className="sr-only">{site.name}: </span>
-            Backend first.
+            Backend by trade.
             <br />
-            Built to hold up.
+            Frontend
+            <br />
+            when needed.
           </h1>
 
           <p className="animate-rise mt-7 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8 [animation-delay:160ms]">
-            I design and build backend systems with Java and Spring, bring
-            frontend skills when the product needs them, and keep delivery
-            clear, secure, and maintainable.
+            I spend my days in Java and Spring: REST APIs, Spring Security, data
+            models, and the edge cases that only show up once real users arrive.
+            When a feature needs a React screen or a jQuery fix, I can take that
+            too.
           </p>
 
           <div className="animate-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:240ms]">

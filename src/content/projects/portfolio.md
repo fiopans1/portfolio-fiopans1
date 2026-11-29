@@ -13,7 +13,7 @@ This portfolio is the place where I present my profile, selected projects, and t
 
 ## Why this project matters
 
-Unlike a static résumé, this site gives context around the projects and makes the work easier to understand.
+A static CV cannot show how the decisions connect. This site can.
 
 ## Highlights
 

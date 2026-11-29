@@ -11,7 +11,7 @@ export function Toolkit() {
       <SectionHeading
         id="toolkit-title"
         title="Toolkit"
-        description="Backend-first tooling, plus the frontend and platform skills needed to ship complete products."
+        description="The stack I actually use: Java and Spring at the centre, with jQuery and React when the interface needs them."
       />
 
       <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

@@ -9,9 +9,9 @@ const ProjectsPage = () => {
     <Container className="pb-24 pt-12 sm:pt-16">
       <Seo
         title="Projects"
-        description="Backend-focused projects by Diego Suárez Ramos: Java, Spring Boot, Spring Security, APIs, data, and the frontend needed to ship complete products. Case studies, stack details, and source code."
+        description="Backend case studies from Diego Suárez Ramos, a backend developer at Denodo: a Spring Security task platform, a multi-provider LLM workspace, and more."
         url="/projects"
-        keywords="fiopans1 projects, Java backend projects, Spring Boot projects, Spring Security, REST APIs, backend developer portfolio"
+        keywords="fiopans1 projects, Denodo backend developer, Java backend projects, Spring Boot projects, Spring Security, REST APIs, backend developer portfolio"
         jsonLd={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Projects", path: "/projects" },
@@ -20,7 +20,7 @@ const ProjectsPage = () => {
 
       <PageHeader
         title="Projects"
-        description="Backend-focused case studies with the context, stack, and intent behind the work. Frontend included when the product needs it."
+        description="Case studies with the context, stack, and decisions behind the work—including a Spring Security task platform and a multi-LLM workspace."
       />
 
       <ProjectsGrid className="mt-12" />
