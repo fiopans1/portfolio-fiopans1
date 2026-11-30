@@ -3,7 +3,7 @@ export const timeline = [
     id: "denodo-product-developer",
     type: "work",
     organization: "Denodo",
-    role: "Product Developer",
+    role: "Mid Product Developer",
     period: "April 2026 – Present",
     current: true,
     details:

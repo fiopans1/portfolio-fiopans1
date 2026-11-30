@@ -30,9 +30,9 @@ function ResumePage() {
     <Container className="pb-24 pt-12 sm:pt-16">
       <Seo
         title="Resume"
-        description="View and download the CV of Diego Suárez Ramos, backend developer at Denodo in Galicia. Java, Spring Boot, Spring Security, data, and frontend range in React and jQuery."
+        description="View and download the CV of Diego Suárez Ramos, Mid Product Developer at Denodo in Galicia. Java, Spring Boot, Spring Security, data, and frontend range in React and jQuery."
         url="/resume"
-        keywords="Diego Suárez Ramos CV, fiopans1 resume, Denodo backend developer CV, Java Spring Boot resume, Spring Security, jQuery"
+        keywords="Diego Suárez Ramos CV, fiopans1 resume, Mid Product Developer CV, Denodo backend developer CV, Java Spring Boot resume, Spring Security, jQuery"
         jsonLd={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Resume", path: "/resume" },

@@ -29,8 +29,8 @@ export function Hero() {
         <div>
           <p className="animate-rise flex items-center gap-2.5 text-sm text-muted-foreground">
             <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
-            I&apos;m Diego Suárez Ramos. Backend developer at Denodo, based in
-            Galicia.
+            I&apos;m Diego Suárez Ramos. Mid Product Developer at Denodo, based
+            in Galicia.
           </p>
 
           <h1
@@ -99,9 +99,9 @@ export function Hero() {
           </div>
           <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4">
             <div>
-              <p className="text-xs text-muted-foreground">Currently</p>
+              <p className="text-xs text-muted-foreground">Currently at Denodo</p>
               <p className="mt-0.5 text-sm font-medium text-foreground">
-                Product Developer at Denodo
+                Mid Product Developer
               </p>
             </div>
             <SocialLinks />

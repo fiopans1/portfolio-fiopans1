@@ -3,10 +3,10 @@
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
       "identifier": "urn:air:fiopans1.com:portfolio",
-      "displayName": "Diego Suárez Ramos — Backend Developer Portfolio",
+      "displayName": "Diego Suárez Ramos — Mid Product Developer Portfolio",
       "type": "text/html",
       "url": "https://fiopans1.com/",
-      "description": "Portfolio of Diego Suárez Ramos, a backend developer at Denodo in Galicia. Focused on Java, Spring Boot, Spring Security, data, and REST APIs.",
+      "description": "Portfolio of Diego Suárez Ramos, a Mid Product Developer at Denodo in Galicia. Focused on Java, Spring Boot, Spring Security, data, and REST APIs.",
       "tags": [
         "backend",
         "java",
