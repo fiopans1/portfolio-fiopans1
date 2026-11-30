@@ -5,7 +5,7 @@
 ## Core focus
 
 - Backend engineering with Java, Spring Boot, Spring Security, OAuth2/JWT, JPA/Hibernate, Maven, JUnit, and REST APIs.
-- Relational and document databases: MySQL, PostgreSQL, Oracle, MongoDB.
+- Relational and document databases: SQL, PostgreSQL, MongoDB.
 - Frontend range when the product needs it: React, Redux, jQuery, HTML5, CSS3.
 
 ## Pages

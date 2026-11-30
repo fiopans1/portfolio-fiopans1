@@ -17,7 +17,6 @@ import {
   SiJquery,
   SiJunit5,
   SiMongodb,
-  SiMysql,
   SiPostgresql,
   SiRedux,
   SiSpringboot,
@@ -45,7 +44,6 @@ export const skillGroups = [
     skills: [
       { name: "REST APIs", icon: Braces },
       { name: "SQL", icon: FaDatabase },
-      { name: "MySQL", icon: SiMysql },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "MongoDB", icon: SiMongodb },
     ],

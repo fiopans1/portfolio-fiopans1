@@ -50,7 +50,6 @@ export const personJsonLd = () => ({
     "JPA",
     "REST APIs",
     "Maven",
-    "MySQL",
     "PostgreSQL",
     "Docker",
     "React",
