@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Briefcase, GraduationCap, Lock } from "lucide-react";
 import { timeline } from "@/data/timeline";
 import { cn } from "@/lib/utils";
+import { setActiveExperienceNode } from "@/lib/experience-store";
 import SectionHeading from "@/components/ui/section-heading";
 import { useExperienceGate } from "@/providers/experience-gate-context";
 
@@ -185,6 +186,12 @@ export function Timeline() {
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   };
+
+  useEffect(() => {
+    setActiveExperienceNode(timeline[activeIndex]);
+  }, [activeIndex]);
+
+  useEffect(() => () => setActiveExperienceNode(null), []);
 
   const activeItem = timeline[activeIndex];
   const activeMeta = typeMeta[activeItem.type];

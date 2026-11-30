@@ -315,11 +315,15 @@
     transform: scaleY(var(--experience-progress, 0));
     transform-origin: top;
     transition: transform 120ms linear;
+    will-change: transform;
   }
 
   .experience-progress-bar {
-    width: calc(var(--experience-progress, 0) * 100%);
-    transition: width 120ms linear;
+    width: 100%;
+    transform: scaleX(var(--experience-progress, 0));
+    transform-origin: left;
+    transition: transform 120ms linear;
+    will-change: transform;
   }
 
   /*
@@ -350,6 +354,12 @@
       right: auto;
       left: max(1.5rem, var(--safe-left));
       width: max-content;
+    }
+
+    .companion-anchor--experience {
+      top: auto !important;
+      bottom: max(1.5rem, var(--safe-bottom)) !important;
+      transform: none !important;
     }
   }
 

@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import { companionStops } from "@/data/companion";
+import {
+  getActiveExperienceNode,
+  subscribeToExperienceNode,
+} from "@/lib/experience-store";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import myImgWebp from "@/assets/foto-personal.webp";
@@ -43,6 +47,11 @@ export function ScrollCompanion() {
   const [bubbleHidden, setBubbleHidden] = useState(false);
   const anchorRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
+  const activeExperienceNode = useSyncExternalStore(
+    subscribeToExperienceNode,
+    getActiveExperienceNode,
+    () => null,
+  );
 
   useEffect(() => {
     if (!visible) return undefined;
@@ -167,10 +176,18 @@ export function ScrollCompanion() {
     }, 5200);
 
     return () => window.clearTimeout(timer);
-  }, [activeId, visible]);
+  }, [activeId, activeExperienceNode?.id, visible]);
 
   const stop = companionStops.find((item) => item.id === activeId);
   const hidden = !visible || mobileHidden || activeId === "top";
+  const experienceMessage =
+    activeId === "experience" ? activeExperienceNode?.companion : null;
+  const bubbleKey =
+    activeId === "experience"
+      ? `experience-${activeExperienceNode?.id ?? "start"}`
+      : activeId;
+  const bubbleTitle = experienceMessage?.title ?? stop?.title;
+  const bubbleMessage = experienceMessage?.message ?? stop?.message ?? "";
 
   return (
     <aside
@@ -180,7 +197,7 @@ export function ScrollCompanion() {
       style={hidden ? { display: "none" } : undefined}
       className={`companion-anchor fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-auto md:right-6 ${
         activeId === "contact" ? "companion-anchor--contact" : ""
-      }`}
+      } ${activeId === "experience" ? "companion-anchor--experience" : ""}`}
     >
       <button
         type="button"
@@ -191,11 +208,11 @@ export function ScrollCompanion() {
         <X aria-hidden="true" className="size-3.5" />
       </button>
 
-      {!hidden && !bubbleHidden && activeId !== "experience" && (
+      {!hidden && !bubbleHidden && (
         <CompanionBubble
-          key={activeId}
-          title={stop?.title}
-          message={stop?.message ?? ""}
+          key={bubbleKey}
+          title={bubbleTitle}
+          message={bubbleMessage}
           reducedMotion={reducedMotion}
         />
       )}
