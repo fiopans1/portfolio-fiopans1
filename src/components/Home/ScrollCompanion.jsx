@@ -1,31 +1,89 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { companionStops } from "@/data/companion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import myImgWebp from "@/assets/foto-personal.webp";
 
+function CompanionBubble({ title, message, reducedMotion }) {
+  const typedMessage = useTypewriter(message, {
+    enabled: !reducedMotion,
+    speed: 24,
+    chunk: 2,
+  });
+  const isTyping = typedMessage.length < message.length;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="animate-bubble relative max-w-[13.5rem] rounded-2xl border border-border bg-card px-4 py-3 shadow-xl md:max-w-72"
+    >
+      <p className="text-[11px] font-medium text-primary">{title}</p>
+      <p className="mt-1 min-h-[3.75rem] text-xs leading-5 text-foreground md:min-h-[3.5rem] md:text-sm md:leading-6">
+        {typedMessage}
+        <span
+          aria-hidden="true"
+          className={`ml-0.5 inline-block h-3 w-px bg-primary align-[-2px] ${
+            isTyping ? "animate-pulse" : "opacity-0"
+          }`}
+        />
+      </p>
+      <span
+        aria-hidden="true"
+        className="absolute -right-1.5 bottom-4 size-3 rotate-45 border-b border-r border-border bg-card"
+      />
+    </div>
+  );
+}
+
 export function ScrollCompanion() {
   const [activeId, setActiveId] = useState(companionStops[0].id);
   const [visible, setVisible] = useState(true);
   const [mobileHidden, setMobileHidden] = useState(false);
   const [bubbleHidden, setBubbleHidden] = useState(false);
+  const anchorRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    if (!visible) return undefined;
+
+    const desktop = window.matchMedia("(min-width: 768px)");
     let frame = 0;
+    let lastRingUpdate = 0;
+    let lastShift = -1;
+    let sectionTops = [];
+    let scrollableHeight = 1;
+    let viewportHeight = window.innerHeight;
+    let rootFontSize = 16;
     let previousActiveId = companionStops[0].id;
 
-    const update = () => {
+    const measure = () => {
+      viewportHeight = window.innerHeight;
+      rootFontSize =
+        Number.parseFloat(
+          window.getComputedStyle(document.documentElement).fontSize,
+        ) || 16;
+      scrollableHeight = Math.max(
+        1,
+        document.documentElement.scrollHeight - viewportHeight,
+      );
+      sectionTops = companionStops.map((stop) => {
+        const element = document.getElementById(stop.id);
+        return element
+          ? element.getBoundingClientRect().top + window.scrollY
+          : Number.POSITIVE_INFINITY;
+      });
+    };
+
+    const update = (now) => {
       frame = 0;
 
-      const marker = window.innerHeight * 0.4;
+      const marker = window.scrollY + viewportHeight * 0.4;
       let nextId = companionStops[0].id;
 
-      for (const stop of companionStops) {
-        const element = document.getElementById(stop.id);
-        if (element && element.getBoundingClientRect().top <= marker) {
-          nextId = stop.id;
+      for (let index = 0; index < sectionTops.length; index += 1) {
+        if (sectionTops[index] <= marker) {
+          nextId = companionStops[index].id;
         }
       }
 
@@ -34,37 +92,67 @@ export function ScrollCompanion() {
         setActiveId(nextId);
       }
 
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        scrollableHeight > 0
-          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-          : 0;
+      const progress = Math.min(
+        1,
+        Math.max(0, window.scrollY / scrollableHeight),
+      );
+      const anchor = anchorRef.current;
 
-      document.documentElement.style.setProperty(
-        "--companion-progress",
-        `${(progress * 360).toFixed(1)}deg`,
-      );
-      document.documentElement.style.setProperty(
-        "--companion-top",
-        `${Math.round(window.innerHeight * (0.18 + progress * 0.54))}px`,
-      );
+      if (!anchor) return;
+
+      if (desktop.matches) {
+        const baseTop = Math.max(viewportHeight * 0.18, 8.5 * rootFontSize);
+        const desiredTop = viewportHeight * (0.18 + progress * 0.54);
+        const shift = Math.round(Math.max(0, desiredTop - baseTop));
+
+        if (shift !== lastShift) {
+          anchor.style.transform = `translate3d(0, ${shift}px, 0)`;
+          lastShift = shift;
+        }
+      } else if (lastShift !== 0) {
+        anchor.style.transform = "";
+        lastShift = 0;
+      }
+
+      if (now - lastRingUpdate >= 100) {
+        anchor.style.setProperty(
+          "--companion-progress",
+          `${(progress * 360).toFixed(1)}deg`,
+        );
+        lastRingUpdate = now;
+      }
     };
 
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    update();
+    const onResize = () => {
+      measure();
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    measure();
+    update(performance.now());
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
+    desktop.addEventListener("change", onResize);
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(onResize)
+        : null;
+    observer?.observe(document.body);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      desktop.removeEventListener("change", onResize);
+      observer?.disconnect();
     };
-  }, []);
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return undefined;
@@ -84,16 +172,12 @@ export function ScrollCompanion() {
   const stop = companionStops.find((item) => item.id === activeId);
   const hidden =
     !visible || mobileHidden || activeId === "top" || activeId === "contact";
-  const message = stop?.message ?? "";
-  const typedMessage = useTypewriter(message, {
-    enabled: !reducedMotion && !hidden,
-  });
-  const isTyping = typedMessage.length < message.length;
 
   if (hidden) return null;
 
   return (
     <aside
+      ref={anchorRef}
       aria-label="Portfolio companion"
       className="companion-anchor fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-auto md:right-6"
     >
@@ -107,26 +191,12 @@ export function ScrollCompanion() {
       </button>
 
       {!bubbleHidden && (
-        <div
-          aria-hidden="true"
+        <CompanionBubble
           key={activeId}
-          className="animate-bubble relative max-w-[13.5rem] rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-xl backdrop-blur md:max-w-72"
-        >
-          <p className="text-[11px] font-medium text-primary">{stop?.title}</p>
-          <p className="mt-1 min-h-[3.75rem] text-xs leading-5 text-foreground md:min-h-[3.5rem] md:text-sm md:leading-6">
-            {typedMessage}
-            <span
-              aria-hidden="true"
-              className={`ml-0.5 inline-block h-3 w-px bg-primary align-[-2px] ${
-                isTyping ? "animate-pulse" : "opacity-0"
-              }`}
-            />
-          </p>
-          <span
-            aria-hidden="true"
-            className="absolute -right-1.5 bottom-4 size-3 rotate-45 border-b border-r border-border bg-card"
-          />
-        </div>
+          title={stop?.title}
+          message={stop?.message ?? ""}
+          reducedMotion={reducedMotion}
+        />
       )}
 
       <div className="animate-companion-in">
@@ -139,6 +209,8 @@ export function ScrollCompanion() {
               className="size-full rounded-full object-cover"
               loading="lazy"
               decoding="async"
+              width="64"
+              height="64"
             />
           </div>
           <span

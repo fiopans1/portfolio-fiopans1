@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 
 /**
  * Reveals text progressively. Disable it for reduced-motion users.
+ * Characters are revealed in small batches to keep re-renders cheap.
  */
-export function useTypewriter(text, { speed = 16, enabled = true } = {}) {
+export function useTypewriter(
+  text,
+  { speed = 24, chunk = 2, enabled = true } = {},
+) {
   const [output, setOutput] = useState(enabled ? "" : text);
 
   useEffect(() => {
@@ -12,11 +16,17 @@ export function useTypewriter(text, { speed = 16, enabled = true } = {}) {
       return undefined;
     }
 
-    setOutput("");
+    if (!text) {
+      setOutput("");
+      return undefined;
+    }
+
+    const step = Math.max(1, chunk);
     let index = 0;
+    setOutput("");
 
     const timer = window.setInterval(() => {
-      index += 1;
+      index = Math.min(text.length, index + step);
       setOutput(text.slice(0, index));
 
       if (index >= text.length) {
@@ -25,7 +35,7 @@ export function useTypewriter(text, { speed = 16, enabled = true } = {}) {
     }, speed);
 
     return () => window.clearInterval(timer);
-  }, [text, speed, enabled]);
+  }, [text, speed, chunk, enabled]);
 
   return output;
 }

@@ -111,7 +111,6 @@
 
   --grid-line: rgb(20 32 27 / 0.05);
   --companion-progress: 0deg;
-  --companion-top: 18vh;
 }
 
 .dark {
@@ -282,6 +281,7 @@
 
   .animate-float {
     animation: float 5s ease-in-out infinite;
+    will-change: transform;
   }
 
   .timeline-tree__progress {
@@ -291,8 +291,10 @@
 
   @media (min-width: 768px) {
     .companion-anchor {
-      top: max(var(--companion-top, 18vh), 8.5rem);
+      top: max(18vh, 8.5rem);
       bottom: auto;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
     }
   }
 
