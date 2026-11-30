@@ -25,7 +25,7 @@ export const timeline = [
     companion: {
       title: "Junior Product Developer",
       message:
-        "The same backend stack, with more React and jQuery in the mix. This is where the habits started.",
+        "Backend first from the start: Java, Spring Boot, Spring Security, Hibernate/JPA, Maven, and REST APIs.",
     },
   },
   {
