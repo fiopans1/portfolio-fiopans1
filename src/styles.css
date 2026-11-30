@@ -289,6 +289,22 @@
     transition: transform 120ms linear;
   }
 
+  /*
+   * iOS Safari 26 can end the layout viewport above the home indicator /
+   * floating toolbar. Reserve a small dark bleed after the footer so the
+   * footer background still reaches the physical bottom edge.
+   */
+  @supports (-webkit-touch-callout: none) {
+    @media (max-width: 767px) {
+      .site-footer::after {
+        content: "";
+        display: block;
+        height: max(4rem, env(safe-area-inset-bottom, 0px));
+        background-color: var(--color-night);
+      }
+    }
+  }
+
   @media (min-width: 768px) {
     .companion-anchor {
       top: max(18vh, 8.5rem);

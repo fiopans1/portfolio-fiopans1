@@ -5,7 +5,7 @@ import SocialLinks from "@/components/ui/social-links";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-night text-paper">
+    <footer className="site-footer border-t border-white/10 bg-night text-paper">
       <Container className="flex flex-col gap-8 pb-[calc(2.5rem+var(--safe-bottom))] pt-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
