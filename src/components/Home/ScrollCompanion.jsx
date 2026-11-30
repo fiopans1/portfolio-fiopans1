@@ -170,16 +170,17 @@ export function ScrollCompanion() {
   }, [activeId, visible]);
 
   const stop = companionStops.find((item) => item.id === activeId);
-  const hidden =
-    !visible || mobileHidden || activeId === "top" || activeId === "contact";
-
-  if (hidden) return null;
+  const hidden = !visible || mobileHidden || activeId === "top";
 
   return (
     <aside
       ref={anchorRef}
       aria-label="Portfolio companion"
-      className="companion-anchor fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-auto md:right-6"
+      aria-hidden={hidden || undefined}
+      style={hidden ? { display: "none" } : undefined}
+      className={`companion-anchor fixed bottom-[calc(0.75rem+var(--safe-bottom))] right-[max(0.75rem,var(--safe-right))] z-40 flex items-end gap-2 md:bottom-auto md:right-6 ${
+        activeId === "contact" ? "companion-anchor--contact" : ""
+      }`}
     >
       <button
         type="button"
@@ -190,7 +191,7 @@ export function ScrollCompanion() {
         <X aria-hidden="true" className="size-3.5" />
       </button>
 
-      {!bubbleHidden && (
+      {!hidden && !bubbleHidden && (
         <CompanionBubble
           key={activeId}
           title={stop?.title}

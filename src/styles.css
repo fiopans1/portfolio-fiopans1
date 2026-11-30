@@ -296,6 +296,12 @@
       transform: translate3d(0, 0, 0);
       will-change: transform;
     }
+
+    .companion-anchor--contact {
+      right: auto;
+      left: max(1.5rem, var(--safe-left));
+      width: max-content;
+    }
   }
 
   .animate-node-pop {
