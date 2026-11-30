@@ -188,21 +188,87 @@
 
     \cvsection{Professional Experience}
 
-    \jobhead{Denodo}{Feb 2024 -- Present}{Mid Product Developer}{Java \textperiodcentered\ Spring Boot \textperiodcentered\ Spring Security \textperiodcentered\ REST APIs \textperiodcentered\ SQL}
-    \mainlist
-      \item Promoted from Junior Product Developer to Mid Product Developer in April 2026 after two years with the product team.
-      \item Build and maintain Java and Spring Boot services, exposing REST APIs and integrating relational data for a large product.
-      \item Work with Spring Security across authentication and authorization paths, with attention to session and token boundaries.
-      \item Deliver end-to-end features, including React and jQuery changes when a feature crosses into the frontend.
-      \item Contribute to code quality through reviews, automated tests, and production reliability.
-    \end{itemize}
+    \begin{tikzpicture}[
+      x=1mm,
+      y=1mm,
+      every node/.style={inner sep=0pt, anchor=north west},
+      timeline/.style={draw=Accent!70, line width=0.9pt}
+    ]
+      \node (company) at (6,0) {%
+        \begin{minipage}[t]{112mm}
+          \noindent{\color{Navy}\bfseries\fontsize{11.8}{13.4}\selectfont Denodo}%
+          \hfill{\color{Muted}\fontsize{8.7}{10.2}\selectfont Feb 2024 -- Present}\par
+          \vspace{0.4mm}
+          {\color{Muted}\fontsize{8.5}{10.1}\selectfont Backend product engineering \textperiodcentered\ Java, Spring, data}\par
+        \end{minipage}%
+      };
 
-    \vspace{4.4mm}
-    \jobhead{University of A Coruña}{Nov 2022 -- May 2023}{Research Collaborator}{Computer Engineering Department \textperiodcentered\ Collaboration Grant}
-    \mainlist
-      \item Optimized AI algorithms by translating Python code to C and parallelizing workloads for high-performance computing.
-      \item Awarded a collaboration grant to support the department's research work.
-    \end{itemize}
+      \node (mid) at ([yshift=-3mm]company.south west) {%
+        \begin{minipage}[t]{112mm}
+          \RaggedRight\fontsize{9.9}{13.1}\selectfont
+          \noindent{\color{Accent}\bfseries\fontsize{9.8}{11.6}\selectfont Mid Product Developer}%
+          \hfill{\color{Muted}\fontsize{8.5}{10.2}\selectfont Apr 2026 -- Present}\par
+          \vspace{0.35mm}
+          {\color{Muted}\fontsize{8.35}{10}\selectfont Java \textperiodcentered\ Spring Boot \textperiodcentered\ Spring Security \textperiodcentered\ REST APIs \textperiodcentered\ SQL}\par
+          \mainlist
+            \item Build and maintain Java and Spring Boot services, exposing REST APIs and integrating relational data for a large product.
+            \item Work with Spring Security across authentication and authorization paths, with attention to session and token boundaries.
+            \item Deliver end-to-end features, including React and jQuery changes when a feature crosses into the frontend.
+            \item Contribute to code quality through reviews, automated tests, and production reliability.
+          \end{itemize}
+        \end{minipage}%
+      };
+
+      \node (junior) at ([yshift=-4mm]mid.south west) {%
+        \begin{minipage}[t]{112mm}
+          \RaggedRight\fontsize{9.9}{13.1}\selectfont
+          \noindent{\color{Accent}\bfseries\fontsize{9.8}{11.6}\selectfont Junior Product Developer}%
+          \hfill{\color{Muted}\fontsize{8.5}{10.2}\selectfont Feb 2024 -- Apr 2026}\par
+          \vspace{0.35mm}
+          {\color{Muted}\fontsize{8.35}{10}\selectfont Java \textperiodcentered\ Spring Boot \textperiodcentered\ Spring Security \textperiodcentered\ React \textperiodcentered\ jQuery}\par
+          \mainlist
+            \item Developed backend and product features across Java, Spring Boot, Spring Security, and relational databases.
+            \item Worked across the stack with React and jQuery to deliver product changes.
+          \end{itemize}
+        \end{minipage}%
+      };
+
+      \node (udc) at ([yshift=-7mm]junior.south west) {%
+        \begin{minipage}[t]{112mm}
+          \RaggedRight\fontsize{9.9}{13.1}\selectfont
+          \noindent{\color{Navy}\bfseries\fontsize{11.2}{13}\selectfont University of A Coruña}%
+          \hfill{\color{Muted}\fontsize{8.7}{10.2}\selectfont Nov 2022 -- May 2023}\par
+          \vspace{0.35mm}
+          {\color{Accent}\bfseries\fontsize{9.4}{11.2}\selectfont Research Collaborator}\par
+          {\color{Muted}\fontsize{8.5}{10.2}\selectfont Computer Engineering Department \textperiodcentered\ Collaboration Grant}\par
+          \mainlist
+            \item Optimized AI algorithms by translating Python code to C and parallelizing workloads for high-performance computing.
+            \item Awarded a collaboration grant to support the department's research work.
+          \end{itemize}
+        \end{minipage}%
+      };
+
+      % Tree trunk and branches
+      \coordinate (cmark) at ([xshift=-4mm,yshift=-1.9mm]company.north west);
+      \coordinate (mmark) at ([xshift=-4mm,yshift=-1.9mm]mid.north west);
+      \coordinate (jmark) at ([xshift=-4mm,yshift=-1.9mm]junior.north west);
+      \coordinate (umark) at ([xshift=-4mm,yshift=-1.9mm]udc.north west);
+
+      \draw[timeline] (cmark) -- (mmark) -- (jmark) -- (umark);
+      \draw[timeline] (cmark) -- ([yshift=-1.9mm]company.north west);
+      \draw[timeline] (mmark) -- ([yshift=-1.9mm]mid.north west);
+      \draw[timeline] (jmark) -- ([yshift=-1.9mm]junior.north west);
+      \draw[timeline] (umark) -- ([yshift=-1.9mm]udc.north west);
+
+      \fill[white] (cmark) circle (1.7mm);
+      \fill[Navy] (cmark) circle (1mm);
+      \fill[white] (mmark) circle (1.7mm);
+      \fill[Accent] (mmark) circle (1mm);
+      \fill[white] (jmark) circle (1.7mm);
+      \fill[Accent] (jmark) circle (1mm);
+      \fill[white] (umark) circle (1.7mm);
+      \fill[Accent] (umark) circle (1mm);
+    \end{tikzpicture}
 
     \cvsection{Education}
     \noindent{\color{Navy}\bfseries\fontsize{11.6}{13.4}\selectfont University of A Coruña}%
