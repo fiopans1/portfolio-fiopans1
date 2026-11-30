@@ -42,7 +42,7 @@ export function About() {
             backend boundaries right first.
           </p>
           <p>
-            I studied Computer Engineering at the University of A Coruña and
+            I studied Software Engineering at the University of A Coruña and
             spent a year on a research grant translating algorithms from Python
             to C for high-performance computing. I also use AI tools
             pragmatically for implementation, testing, and review, but the

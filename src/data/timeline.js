@@ -46,11 +46,11 @@ export const timeline = [
     id: "udc-computer-engineering",
     type: "education",
     organization: "Universidade da Coruña",
-    role: "Computer Engineering, Computing specialization",
+    role: "Software Engineering, Computing specialization",
     period: "September 2020 – September 2025",
     details: "Where it all started.",
     companion: {
-      title: "Computer Engineering",
+      title: "Software Engineering",
       message: "Computing specialization. Where it all started.",
     },
   },

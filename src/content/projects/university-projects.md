@@ -1,6 +1,6 @@
 ## Overview
 
-This repository groups the academic projects I completed during my Computer Engineering degree.
+This repository groups the academic projects I completed during my Software Engineering degree.
 
 ## Areas covered
 
