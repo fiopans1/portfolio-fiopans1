@@ -8,7 +8,7 @@ import myImg from "@/assets/foto-personal.jpg";
 import myImgWebp from "@/assets/foto-personal.webp";
 
 const quickFacts = [
-  { value: "Since 2022", label: "Building software" },
+  { value: "Since 2002", label: "Building software" },
   { value: "Java + Spring", label: "Main stack" },
   { value: "Galicia", label: "Home base" },
 ];
