@@ -2,33 +2,34 @@ export const companionStops = [
   {
     id: "top",
     title: "Home",
-    message: "Backend first. Frontend aware.",
+    message: "I build APIs, auth, and data models that hold up in production.",
   },
   {
     id: "selected-work",
     title: "Selected work",
     message:
-      "A native Rust terminal, a self-hosted Spring task platform, and a multi-LLM workspace. Three different engineering problems.",
+      "A native Rust terminal, a self-hosted Spring platform, and a multi-LLM workspace.",
   },
   {
     id: "about",
     title: "About me",
     message:
-      "Java and Spring at work. React and jQuery when the interface needs me.",
+      "I care about the parts users only notice when they fail: security boundaries, clean data, and predictable state.",
   },
   {
     id: "toolkit",
     title: "Toolkit",
-    message: "The tools I actually use, not a list of everything I've touched.",
+    message: "Java, Spring, SQL, and enough React to ship the whole feature.",
   },
   {
     id: "experience",
     title: "Experience",
-    message: "A UDC research grant, then product teams at Denodo.",
+    message:
+      "A research grant at UDC, then Denodo: Junior to Mid Product Developer.",
   },
   {
     id: "contact",
     title: "Contact",
-    message: "Let's build something robust.",
+    message: "If the problem is backend, security, or data, we should talk.",
   },
 ];
