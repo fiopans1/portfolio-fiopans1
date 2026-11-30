@@ -46,14 +46,12 @@ export const timeline = [
     id: "udc-computer-engineering",
     type: "education",
     organization: "Universidade da Coruña",
-    role: "Computer Engineering, major in Computing",
+    role: "Computer Engineering, Computing specialization",
     period: "September 2020 – September 2025",
-    details:
-      "Software development, algorithms, databases, networks, artificial intelligence, and cybersecurity.",
+    details: "Where it all started.",
     companion: {
       title: "Computer Engineering",
-      message:
-        "Algorithms, databases, and distributed systems: the base under the backend work.",
+      message: "Computing specialization. Where it all started.",
     },
   },
 ];
