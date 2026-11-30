@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { Lock, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { emailjsConfig } from "@/config/emailjs";
 import { site } from "@/data/site";
-import { useExperienceGate } from "@/providers/experience-gate-context";
 import { Button } from "@/components/ui/button";
 import Container from "@/components/ui/container";
 import Field from "@/components/ui/field";
@@ -12,7 +11,6 @@ import SocialLinks from "@/components/ui/social-links";
 export function Contact() {
   const formRef = useRef(null);
   const [isSending, setIsSending] = useState(false);
-  const { contactUnlocked } = useExperienceGate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -44,53 +42,6 @@ export function Contact() {
       setIsSending(false);
     }
   };
-
-  if (!contactUnlocked) {
-    return (
-      <section
-        id="contact"
-        aria-labelledby="contact-title"
-        className="mt-24 bg-night py-20 text-paper sm:mt-32 sm:py-24"
-      >
-        <Container className="flex min-h-[52vh] flex-col items-center justify-center text-center">
-          <span className="grid size-12 place-items-center rounded-full border border-white/15 bg-white/5 text-brand-light">
-            <Lock aria-hidden="true" className="size-5" />
-          </span>
-          <p className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-brand-light">
-            Contact locked
-          </p>
-          <h2
-            id="contact-title"
-            className="mt-3 max-w-xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl"
-          >
-            Finish the experience first.
-          </h2>
-          <p className="mt-5 max-w-md text-[15px] leading-7 text-paper/60">
-            Scroll through the work tree to unlock the contact form. The last
-            node opens the way.
-          </p>
-          <Button
-            type="button"
-            variant="inverse"
-            size="lg"
-            className="mt-8"
-            onClick={() => {
-              const prefersReducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)",
-              ).matches;
-
-              document.getElementById("experience")?.scrollIntoView({
-                behavior: prefersReducedMotion ? "auto" : "smooth",
-                block: "start",
-              });
-            }}
-          >
-            Go to experience
-          </Button>
-        </Container>
-      </section>
-    );
-  }
 
   return (
     <section

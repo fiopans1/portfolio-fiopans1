@@ -1,18 +1,15 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Lock, Menu } from "lucide-react";
-import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { navigation } from "@/data/navigation";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
-import { useExperienceGate } from "@/providers/experience-gate-context";
 import { Button } from "@/components/ui/button";
 import Container from "@/components/ui/container";
 import ThemeToggle from "@/components/ui/theme-toggle";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -25,7 +22,6 @@ const linkBase =
   "relative px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 function isActive(item, location) {
-  if (item.match === "hash") return location.hash === "#contact";
   if (item.match === "prefix") return location.pathname.startsWith(item.to);
   return location.pathname === item.to;
 }
@@ -34,22 +30,23 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const { contactUnlocked } = useExperienceGate();
-  const contactLocked = location.pathname === "/" && !contactUnlocked;
+  const navigate = useNavigate();
+  const pendingNavigationRef = useRef(null);
 
-  const handleContactClick = (event) => {
-    if (!contactLocked) return;
+  const handleMobileNavigation = (event, to) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
 
     event.preventDefault();
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    document.getElementById("experience")?.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
-    toast("Scroll through Experience to unlock Contact.");
+    pendingNavigationRef.current = to;
+    setMenuOpen(false);
   };
 
   useEffect(() => {
@@ -90,38 +87,15 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {navigation.map((item) => {
             const active = isActive(item, location);
-            const locked = item.match === "hash" && contactLocked;
 
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                onClick={
-                  item.match === "hash" ? handleContactClick : undefined
-                }
-                aria-current={
-                  active
-                    ? item.match === "hash"
-                      ? "location"
-                      : "page"
-                    : undefined
-                }
-                aria-disabled={locked || undefined}
-                title={
-                  locked
-                    ? "Scroll through Experience to unlock Contact"
-                    : undefined
-                }
-                className={cn(
-                  linkBase,
-                  "inline-flex items-center gap-1.5",
-                  active && "text-foreground after:scale-x-100",
-                  locked &&
-                    "cursor-not-allowed opacity-60 after:hidden hover:text-muted-foreground",
-                )}
+                aria-current={active ? "page" : undefined}
+                className={cn(linkBase, active && "text-foreground after:scale-x-100")}
               >
                 {item.label}
-                {locked && <Lock aria-hidden="true" className="size-3" />}
               </Link>
             );
           })}
@@ -159,7 +133,18 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
 
-            <SheetContent side="right" className="w-full sm:max-w-sm">
+            <SheetContent
+              side="right"
+              className="w-full sm:max-w-sm"
+              onCloseAutoFocus={(event) => {
+                if (!pendingNavigationRef.current) return;
+
+                event.preventDefault();
+                const to = pendingNavigationRef.current;
+                pendingNavigationRef.current = null;
+                navigate(to);
+              }}
+            >
               <SheetHeader className="border-b border-border p-5 pr-16">
                 <SheetTitle className="font-display text-lg">
                   {site.shortName}
@@ -175,44 +160,24 @@ export function SiteHeader() {
               >
                 {navigation.map((item) => {
                   const active = isActive(item, location);
-                  const locked = item.match === "hash" && contactLocked;
 
                   return (
-                    <SheetClose asChild key={item.to}>
-                      <Link
-                        to={item.to}
-                        onClick={
-                          item.match === "hash"
-                            ? handleContactClick
-                            : undefined
-                        }
-                        aria-current={
-                          active
-                            ? item.match === "hash"
-                              ? "location"
-                              : "page"
-                            : undefined
-                        }
-                        aria-disabled={locked || undefined}
-                        title={
-                          locked
-                            ? "Scroll through Experience to unlock Contact"
-                            : undefined
-                        }
-                        className={cn(
-                          "inline-flex items-center gap-2 border-b border-border py-4 font-display text-2xl font-medium tracking-tight transition-colors last:border-b-0 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                          active
-                            ? "text-primary"
-                            : "text-foreground hover:text-primary",
-                          locked && "cursor-not-allowed opacity-60",
-                        )}
-                      >
-                        {item.label}
-                        {locked && (
-                          <Lock aria-hidden="true" className="size-4" />
-                        )}
-                      </Link>
-                    </SheetClose>
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={(event) =>
+                        handleMobileNavigation(event, item.to)
+                      }
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "border-b border-border py-4 font-display text-2xl font-medium tracking-tight transition-colors last:border-b-0 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                        active
+                          ? "text-primary"
+                          : "text-foreground hover:text-primary",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
                   );
                 })}
               </nav>

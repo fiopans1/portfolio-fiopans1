@@ -4,7 +4,6 @@ import { timeline } from "@/data/timeline";
 import { cn } from "@/lib/utils";
 import { setActiveExperienceNode } from "@/lib/experience-store";
 import SectionHeading from "@/components/ui/section-heading";
-import { useExperienceGate } from "@/providers/experience-gate-context";
 
 const typeMeta = {
   work: { Icon: Briefcase, label: "Work" },
@@ -25,14 +24,6 @@ export function Timeline() {
   );
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleIds, setVisibleIds] = useState(() => new Set());
-  const { contactUnlocked, setContactUnlocked } = useExperienceGate();
-  const initializedRef = useRef(false);
-  const lastProgressRef = useRef(0);
-  const hasProgressedRef = useRef(false);
-  const contactHashAtMountRef = useRef(
-    typeof window !== "undefined" && window.location.hash === "#contact",
-  );
-  const hasScrolledUpRef = useRef(!contactHashAtMountRef.current);
 
   useEffect(() => {
     const media = window.matchMedia(DESKTOP_QUERY);
@@ -44,14 +35,6 @@ export function Timeline() {
   }, []);
 
   useEffect(() => {
-    setContactUnlocked(false);
-    return () => setContactUnlocked(false);
-  }, [setContactUnlocked]);
-
-  useEffect(() => {
-    initializedRef.current = false;
-    lastProgressRef.current = 0;
-    hasProgressedRef.current = false;
     setActiveIndex(0);
   }, [isDesktop]);
 
@@ -81,32 +64,6 @@ export function Timeline() {
       setActiveIndex((current) =>
         current === nextIndex ? current : nextIndex,
       );
-
-      if (!initializedRef.current) {
-        initializedRef.current = true;
-        lastProgressRef.current = progress;
-      } else {
-        if (progress > lastProgressRef.current + 0.001) {
-          hasProgressedRef.current = true;
-        }
-        lastProgressRef.current = progress;
-      }
-
-      if (
-        contactHashAtMountRef.current &&
-        !hasScrolledUpRef.current &&
-        progress < 0.5
-      ) {
-        hasScrolledUpRef.current = true;
-      }
-
-      if (
-        hasScrolledUpRef.current &&
-        hasProgressedRef.current &&
-        progress >= 0.995
-      ) {
-        setContactUnlocked(true);
-      }
     };
 
     const onScroll = () => {
@@ -134,7 +91,7 @@ export function Timeline() {
       window.removeEventListener("resize", onResize);
       observer?.disconnect();
     };
-  }, [isDesktop, setContactUnlocked]);
+  }, [isDesktop]);
 
   useEffect(() => {
     if (isDesktop) return undefined;
@@ -212,7 +169,7 @@ export function Timeline() {
           <SectionHeading
             id="experience-title"
             title="Experience"
-            description="A research grant at UDC, then product teams at Denodo. Scroll through the tree to unlock the contact section."
+            description="A research grant at UDC, then product teams at Denodo. Scroll through the tree to explore each role."
           />
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
@@ -328,17 +285,8 @@ export function Timeline() {
                     {numberLabel(activeIndex + 1)} /{" "}
                     {numberLabel(timeline.length)}
                   </span>
-                  <span
-                    aria-live="polite"
-                    className={cn(
-                      contactUnlocked
-                        ? "text-primary"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {contactUnlocked
-                      ? "Contact unlocked"
-                      : "Scroll to unlock"}
+                  <span className="text-muted-foreground">
+                    Scroll to explore
                   </span>
                 </div>
                 <div className="mt-3 h-1 overflow-hidden rounded-full bg-border">
@@ -350,11 +298,7 @@ export function Timeline() {
 
           <div className="mt-6 flex items-center gap-3 text-xs text-muted-foreground">
             <ActiveIcon aria-hidden="true" className="size-3.5 text-primary" />
-            <span>
-              {contactUnlocked
-                ? "All experience unlocked. Contact is now available."
-                : "Keep scrolling to unlock the next role and the contact form."}
-            </span>
+            <span>Keep scrolling to move through the timeline.</span>
           </div>
         </div>
       ) : (
@@ -362,7 +306,7 @@ export function Timeline() {
           <SectionHeading
             id="experience-title"
             title="Experience"
-            description="A research grant at UDC, then product teams at Denodo. Reach the end of the tree to unlock the contact section."
+            description="A research grant at UDC, then product teams at Denodo. Scroll through the tree to explore each role."
           />
 
           <div ref={treeRef} className="timeline-tree relative mt-12">
@@ -448,13 +392,8 @@ export function Timeline() {
               })}
             </ol>
 
-            <div className="mt-8 flex items-center gap-3 border-t border-border pt-5 text-xs text-muted-foreground">
-              <Lock aria-hidden="true" className="size-3.5 text-primary" />
-              <span>
-                {contactUnlocked
-                  ? "Experience complete. Contact is now available."
-                  : "Keep scrolling to the end of the tree to unlock Contact."}
-              </span>
+            <div className="mt-8 border-t border-border pt-5 text-xs text-muted-foreground">
+              End of the timeline.
             </div>
           </div>
         </>
