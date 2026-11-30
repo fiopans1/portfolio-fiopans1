@@ -41,7 +41,7 @@ function ResumePage() {
 
       <PageHeader
         title="Resume"
-        description="The one-page version: Denodo, UDC, Java and Spring, and the projects behind the work."
+        description="The one-page version: Denodo, UDC, and the Java and Spring work in between."
         action={
           <Button asChild size="sm">
             <a href={pdf} target="_blank" rel="noopener noreferrer">

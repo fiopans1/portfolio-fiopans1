@@ -1,6 +1,15 @@
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[left=16mm,right=16mm,top=13mm,bottom=13mm]{geometry}
+% Compile from this directory with:
+%   tectonic CV.tex
+% or with XeLaTeX:
+%   xelatex CV.tex
+% The CV uses TeX Gyre Heros, fontawesome5, TikZ and cv-photo.jpg.
+
+% ---------------------------------------------------------------------------
+% Page, type and color system
+% ---------------------------------------------------------------------------
+\usepackage[a4paper,margin=0pt]{geometry}
 \usepackage{fontspec}
 \setmainfont[
   Ligatures=NoCommon,
@@ -8,21 +17,31 @@
   ItalicFont=texgyreheros-italic.otf,
   BoldItalicFont=texgyreheros-bolditalic.otf
 ]{texgyreheros-regular.otf}
+
 \usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
 \usepackage{enumitem}
+\usepackage{ragged2e}
 \usepackage{microtype}
+\usepackage{fontawesome5}
 \usepackage{hyperref}
 
-\definecolor{Navy}{HTML}{172B4D}
-\definecolor{Accent}{HTML}{146C94}
-\definecolor{Body}{HTML}{263442}
+\definecolor{Navy}{HTML}{0B1F33}
+\definecolor{NavySoft}{HTML}{16324A}
+\definecolor{Accent}{HTML}{2CB1BC}
+\definecolor{AccentSoft}{HTML}{7DD3DC}
+\definecolor{Body}{HTML}{1F2933}
 \definecolor{Muted}{HTML}{52606D}
+\definecolor{Rule}{HTML}{D9E2EC}
+\definecolor{SidebarText}{HTML}{D9E2EC}
+\definecolor{SidebarMuted}{HTML}{9FB3C8}
 
 \hypersetup{
   pdftitle={Diego Suárez Ramos - Backend Developer CV},
   pdfauthor={Diego Suárez Ramos},
   pdfsubject={Backend Developer | Java, Spring Boot, Spring Security, REST APIs},
-  pdfkeywords={Java, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, Maven, jQuery, React, Backend Developer},
+  pdfkeywords={Java, Spring Boot, Spring Security, Hibernate, JPA, REST APIs, SQL, React, Backend Developer},
   colorlinks=true,
   urlcolor=Accent,
   linkcolor=Accent
@@ -33,76 +52,167 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{2em}
 \renewcommand{\arraystretch}{1.08}
-\setlist[itemize]{leftmargin=4.2mm,itemsep=1.2pt,topsep=2pt,parsep=0pt,label=\textcolor{Accent}{\textbullet}}
+
+% ---------------------------------------------------------------------------
+% Components
+% ---------------------------------------------------------------------------
+\newcommand{\sidebarheading}[1]{%
+  \vspace{4.6mm}%
+  {\color{AccentSoft}\bfseries\fontsize{7.8}{9.5}\selectfont\MakeUppercase{#1}}\par
+  \vspace{1.1mm}%
+  {\color{NavySoft}\hrule height 0.35pt}\vspace{1.8mm}%
+}
 
 \newcommand{\cvsection}[1]{%
-  \vspace{5.5pt}%
-  {\color{Navy}\large\bfseries\MakeUppercase{#1}}\par
-  \vspace{1.5pt}{\color{Accent}\hrule height 0.65pt}\par
-  \vspace{3.5pt}%
+  \vspace{6mm}%
+  \noindent{\color{Accent}\rule[-0.35mm]{2mm}{2mm}}\hspace{1.8mm}%
+  {\color{Navy}\bfseries\fontsize{9.8}{11.4}\selectfont\MakeUppercase{#1}}\par
+  \vspace{1.2mm}%
+  {\color{Rule}\hrule height 0.45pt}\vspace{2.8mm}%
 }
-\newcommand{\entry}[3]{%
-  \noindent\textbf{\color{Navy}#1}\hfill{\bfseries\color{Muted}#2}\par
-  \noindent #3\par
-}
-\newcommand{\skill}[2]{\textbf{\color{Navy}#1:} #2\par}
 
+\newcommand{\contactitem}[2]{%
+  \noindent\makebox[5mm][l]{\color{AccentSoft}#1}%
+  {\color{SidebarText}\fontsize{7.9}{10}\selectfont #2}\par
+  \vspace{1.25mm}%
+}
+
+\newcommand{\skillgroup}[2]{%
+  {\color{AccentSoft}\bfseries\fontsize{7.5}{9.2}\selectfont\MakeUppercase{#1}}\par
+  \vspace{0.35mm}%
+  {\color{SidebarText}\fontsize{8.25}{10.6}\selectfont #2}\par
+  \vspace{2.15mm}%
+}
+
+\newcommand{\stat}[2]{%
+  \begin{minipage}[t]{0.315\linewidth}
+    \raggedright
+    {\color{Navy}\bfseries\fontsize{16}{18}\selectfont #1}\par
+    \vspace{0.5mm}
+    {\color{Muted}\fontsize{7.4}{9}\selectfont\MakeUppercase{#2}}\par
+  \end{minipage}%
+}
+
+\newcommand{\jobhead}[4]{%
+  \noindent{\color{Navy}\bfseries\fontsize{11.8}{13.4}\selectfont #1}%
+  \hfill{\color{Muted}\fontsize{8.7}{10.2}\selectfont #2}\par
+  \vspace{0.6mm}
+  {\color{Accent}\bfseries\fontsize{9.8}{11.6}\selectfont #3}\par
+  {\color{Muted}\fontsize{8.5}{10.3}\selectfont #4}\par
+}
+
+\newcommand{\mainlist}{%
+  \begin{itemize}[
+    leftmargin=3.9mm,
+    itemsep=1mm,
+    topsep=1.1mm,
+    parsep=0pt,
+    partopsep=0pt,
+    label={\color{Accent}\scriptsize\textbullet}
+  ]
+}
+
+% ---------------------------------------------------------------------------
+% Page
+% ---------------------------------------------------------------------------
 \begin{document}
 
-{\color{Navy}\fontsize{25}{28}\selectfont\bfseries Diego Suárez Ramos}\par
-\vspace{1pt}
-{\color{Accent}\fontsize{11.5}{14}\selectfont\bfseries BACKEND DEVELOPER \textbar\ JAVA \textbar\ SPRING BOOT \textbar\ SPRING SECURITY \textbar\ REST APIS}\par
-\vspace{4pt}
-{\small Galicia, Spain \quad\textbullet\quad \href{tel:+34694489400}{+34 694 489 400} \quad\textbullet\quad \href{mailto:dsuaran@gmail.com}{dsuaran@gmail.com}}\par
-\vspace{1.5pt}
-{\small \href{https://fiopans1.com}{fiopans1.com} \quad\textbullet\quad \href{https://github.com/fiopans1}{github.com/fiopans1} \quad\textbullet\quad \href{https://www.linkedin.com/in/diego-su\%C3\%A1rez-ramos-003236162/}{LinkedIn}}\par
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Navy] (current page.north west) rectangle ([xshift=64mm]current page.south west);
+\end{tikzpicture}
 
-\cvsection{Profile}
-Backend developer at Denodo with 2+ years of experience building Java and Spring Boot systems. Strong foundation in backend architecture, Spring Security, relational databases and scalable application design. Frontend skills across React and jQuery.
+\noindent
+\begin{minipage}[t]{64mm}
+  \vspace*{12mm}
+  \hspace*{7mm}%
+  \begin{minipage}[t]{50mm}
+    \centering
+    \begin{tikzpicture}
+      \fill[Accent] (0,0) circle (18.7mm);
+      \begin{scope}
+        \clip (0,0) circle (18mm);
+        \node at (0,0) {\includegraphics[width=36mm]{cv-photo.jpg}};
+      \end{scope}
+    \end{tikzpicture}
 
-\cvsection{Professional Experience}
-\entry{Denodo}{Feb 2024 -- Present}{%
-  \textbf{Product Developer} \hfill {\color{Muted}Apr 2026 -- Present}\par
-  \textit{Junior Product Developer} \hfill {\color{Muted}Feb 2024 -- Apr 2026}%
-}
-\begin{itemize}
-  \item Develop and maintain backend product features using Java, Spring Boot, Spring Security, REST APIs and relational databases.
-  \item Work across the stack with React and jQuery when the product needs frontend changes.
-  \item Contribute to maintainable architecture, testing and production reliability.
-\end{itemize}
+    \vspace{4.2mm}
+    {\color{white}\bfseries\fontsize{19.5}{21.5}\selectfont Diego\\[0.5mm] Suárez Ramos\par}
+    \vspace{2.1mm}
+    {\color{AccentSoft}\bfseries\fontsize{8.5}{10}\selectfont BACKEND DEVELOPER\par}
+    \vspace{0.7mm}
+    {\color{SidebarMuted}\fontsize{8}{9.5}\selectfont Java \textperiodcentered\ Spring \textperiodcentered\ Data\par}
+    \par\raggedright
+    \vspace{1.8mm}
 
-\vspace{2.5pt}
-\entry{University of A Coruña}{Nov 2022 -- May 2023}{Research Collaborator, Computer Engineering Department (Collaboration Grant)}
-\begin{itemize}
-  \item Optimized AI algorithms through Python-to-C translation and parallelization for high-performance computing.
-\end{itemize}
+    \sidebarheading{Contact}
+    \contactitem{\faIcon{map-marker-alt}}{Galicia, Spain}
+    \contactitem{\faIcon{phone}}{\href{tel:+34694489400}{+34 694 489 400}}
+    \contactitem{\faIcon{envelope}}{\href{mailto:dsuaran@gmail.com}{dsuaran@gmail.com}}
+    \contactitem{\faIcon{globe}}{\href{https://fiopans1.com}{fiopans1.com}}
+    \contactitem{\faIcon{github}}{\href{https://github.com/fiopans1}{github.com/fiopans1}}
+    \contactitem{\faIcon{linkedin}}{\href{https://www.linkedin.com/in/diego-su\%C3\%A1rez-ramos-003236162/}{linkedin.com/in/diego-suarez-ramos}}
 
-\cvsection{Selected Projects}
-\entry{Task Manager \textbar\ \href{https://taskmanager.fiopans1.com}{Live demo} \textbar\ \href{https://github.com/fiopans1/task-manager}{GitHub}}{2025}{Java, Spring Boot, Spring Security, REST APIs, MySQL, React, Docker}
-\begin{itemize}
-  \item Built a backend-first task and team management platform with a structured Spring Boot REST API and a React/Redux client.
-  \item Implemented password and OAuth2 authentication with HttpOnly cookies, alongside task lists and shared team workspaces.
-\end{itemize}
+    \sidebarheading{Technical Skills}
+    \skillgroup{Languages}{Java, Python, JavaScript, C, SQL}
+    \skillgroup{Backend}{Spring Boot, Spring Security, Spring Data/JPA, Hibernate, REST APIs, Maven, JUnit}
+    \skillgroup{Data \& Auth}{OAuth2, JWT, PostgreSQL, MySQL, Oracle, MongoDB}
+    \skillgroup{Frontend}{React, Redux, jQuery, HTML5, CSS3}
+    \skillgroup{Tools}{Docker, Git, GitHub Actions, Linux}
 
-\vspace{2.5pt}
-\entry{Sandbox AI \textbar\ \href{https://github.com/fiopans1/sandbox-ai}{GitHub}}{2025}{Python, FastAPI, LLM APIs, LangChain, React, Docker}
-\begin{itemize}
-  \item Developed a multi-provider LLM workspace integrating OpenAI, Anthropic, Google Gemini and local models through Ollama.
-  \item Enabled side-by-side response comparison, real-time model configuration and persistent conversation history in a Docker-based application.
-\end{itemize}
+    \sidebarheading{Languages}
+    \noindent{\color{SidebarText}\fontsize{8.05}{10.2}\selectfont Spanish\hfill Native\par}
+    \vspace{0.75mm}
+    \noindent{\color{SidebarText}\fontsize{8.05}{10.2}\selectfont Galician\hfill Native\par}
+    \vspace{0.75mm}
+    \noindent{\color{SidebarText}\fontsize{8.05}{10.2}\selectfont English\hfill Intermediate\par}
+  \end{minipage}
+\end{minipage}%
+\begin{minipage}[t]{\dimexpr\paperwidth-64mm\relax}
+  \vspace*{13mm}
+  \hspace*{11mm}%
+  \begin{minipage}[t]{\dimexpr\paperwidth-64mm-26mm\relax}
+    \RaggedRight
+    \fontsize{9.9}{13.1}\selectfont
 
-\cvsection{Technical Skills}
-\skill{Programming}{Java, Python, JavaScript, C, SQL}
-\skill{Backend}{Spring Boot, Spring Security, OAuth2/JWT, Spring Data/JPA, Hibernate, REST APIs, Maven, JUnit}
-\skill{Frontend}{React, Redux, jQuery, HTML5, CSS3}
-\skill{Data \& Tools}{PostgreSQL, MySQL, Oracle, MongoDB, Docker, Git, GitHub Actions}
+    \cvsection{Profile}
+    Backend developer at Denodo with 2+ years of experience building Java and Spring Boot systems. Strong foundation in REST APIs, Spring Security, relational databases and maintainable architecture. Comfortable moving into React and jQuery when a product needs frontend work.
 
-\cvsection{Education}
-\entry{University of A Coruña}{2020 -- 2025}{Bachelor's Degree in Computer Engineering, Computing specialization \quad\textbullet\quad GPA: 8.5/10}
-Honors in 8 subjects, including Algorithms, Databases, Internet and Distributed Systems, and Computer Architecture.
+    \vspace{4.2mm}
+    \noindent
+    \stat{2+}{years at Denodo}\hfill
+    \stat{2026}{promoted to Product Developer}\hfill
+    \stat{8.5/10}{degree GPA}%
+    \par
 
-\cvsection{Languages}
-Spanish (Native) \quad\textbullet\quad Galician (Native) \quad\textbullet\quad English (Intermediate)
+    \cvsection{Professional Experience}
+
+    \jobhead{Denodo}{Feb 2024 -- Present}{Product Developer}{Java \textperiodcentered\ Spring Boot \textperiodcentered\ Spring Security \textperiodcentered\ REST APIs \textperiodcentered\ SQL}
+    \mainlist
+      \item Promoted from Junior Product Developer to Product Developer in April 2026 after two years with the product team.
+      \item Build and maintain Java and Spring Boot services, exposing REST APIs and integrating relational data for a large product.
+      \item Work with Spring Security across authentication and authorization paths, with attention to session and token boundaries.
+      \item Deliver end-to-end features, including React and jQuery changes when a feature crosses into the frontend.
+      \item Contribute to code quality through reviews, automated tests, and production reliability.
+    \end{itemize}
+
+    \vspace{4.4mm}
+    \jobhead{University of A Coruña}{Nov 2022 -- May 2023}{Research Collaborator}{Computer Engineering Department \textperiodcentered\ Collaboration Grant}
+    \mainlist
+      \item Optimized AI algorithms by translating Python code to C and parallelizing workloads for high-performance computing.
+      \item Awarded a collaboration grant to support the department's research work.
+    \end{itemize}
+
+    \cvsection{Education}
+    \noindent{\color{Navy}\bfseries\fontsize{11.6}{13.4}\selectfont University of A Coruña}%
+    \hfill{\color{Muted}\fontsize{8.7}{10.2}\selectfont 2020 -- 2025}\par
+    \vspace{0.6mm}
+    {\color{Accent}\bfseries\fontsize{9.7}{11.5}\selectfont Bachelor's Degree in Computer Engineering}\par
+    {\color{Muted}\fontsize{9}{10.8}\selectfont Computing specialization \textperiodcentered\ GPA 8.5/10}\par
+    \vspace{1.4mm}
+    Honors in 8 subjects, including Algorithms, Databases, Internet and Distributed Systems, and Computer Architecture.
+  \end{minipage}
+\end{minipage}
 
 \end{document}
