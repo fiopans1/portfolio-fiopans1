@@ -200,6 +200,15 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+
+    /*
+     * Keep the stack ticker moving even when the OS asks for reduced motion,
+     * but at a calmer speed. It is the only continuous horizontal animation.
+     */
+    .marquee-fade .animate-marquee {
+      animation-duration: 80s !important;
+      animation-iteration-count: infinite !important;
+    }
   }
 }
 
