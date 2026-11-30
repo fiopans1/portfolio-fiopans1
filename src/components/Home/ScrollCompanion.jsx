@@ -191,7 +191,7 @@ export function ScrollCompanion() {
         <X aria-hidden="true" className="size-3.5" />
       </button>
 
-      {!hidden && !bubbleHidden && (
+      {!hidden && !bubbleHidden && activeId !== "experience" && (
         <CompanionBubble
           key={activeId}
           title={stop?.title}

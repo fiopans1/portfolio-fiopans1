@@ -1,5 +1,8 @@
+import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
 import Container from "@/components/ui/container";
+import { useExperienceGate } from "@/providers/experience-gate-context";
 import Hero from "@/components/Home/Hero";
 import StackMarquee from "@/components/Home/StackMarquee";
 import SelectedWork from "@/components/Home/SelectedWork";
@@ -11,6 +14,19 @@ import ScrollCompanion from "@/components/Home/ScrollCompanion";
 import { websiteJsonLd, personJsonLd, breadcrumbJsonLd } from "@/data/seo";
 
 const HomePage = () => {
+  const { setContactUnlocked } = useExperienceGate();
+  const navigate = useNavigate();
+  const initialHashRef = useRef(
+    typeof window !== "undefined" ? window.location.hash : "",
+  );
+
+  useEffect(() => {
+    if (initialHashRef.current !== "#contact") return;
+
+    setContactUnlocked(false);
+    navigate("/#experience", { replace: true });
+  }, [navigate, setContactUnlocked]);
+
   return (
     <>
       <Seo

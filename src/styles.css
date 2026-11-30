@@ -298,6 +298,30 @@
     transition: transform 120ms linear;
   }
 
+  .experience-section {
+    height: 340vh;
+  }
+
+  .experience-sticky {
+    position: sticky;
+    top: calc(5rem + var(--safe-top));
+    display: flex;
+    min-height: calc(100svh - 5rem - var(--safe-top));
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .experience-rail-progress {
+    transform: scaleY(var(--experience-progress, 0));
+    transform-origin: top;
+    transition: transform 120ms linear;
+  }
+
+  .experience-progress-bar {
+    width: calc(var(--experience-progress, 0) * 100%);
+    transition: width 120ms linear;
+  }
+
   /*
    * iOS Safari 26 can end the layout viewport above the home indicator /
    * floating toolbar. Reserve a small dark bleed after the footer so the
