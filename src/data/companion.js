@@ -30,6 +30,7 @@ export const companionStops = [
   {
     id: "contact",
     title: "Contact",
-    message: "If the problem is backend, security, or data, we should talk.",
+    message:
+      "If the problem is backend, security, or data, we should talk. My inbox is open.",
   },
 ];
